@@ -1,0 +1,9 @@
+{
+    "navigationBarTitleText": "",
+    "navigationBarBackgroundColor": "#0C1A32",
+    "navigationBarTextStyle": "white",
+    "navigationStyle": "custom",
+    "usingComponents": {
+        "custom-navbar": "/components/custom-navbar/index"
+    }
+}

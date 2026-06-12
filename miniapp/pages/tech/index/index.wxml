@@ -1,0 +1,131 @@
+<!-- pages/tech/index/index.wxml - 技术运维首页（深蓝科技风） -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="tech-home">
+  <custom-navbar title="技术运维" bgColor="#0B1929" textColor="#ffffff" />
+
+  <!-- 信息栏 -->
+  <view class="info-bar">
+    <view class="info-left">
+      <text class="info-name">你好，{{userInfo.real_name || userInfo.username || '运维人员'}}！</text>
+      <text class="info-role">技术运维中心 · {{todayDate}}</text>
+    </view>
+    <view class="info-badge">
+      <text class="badge-text">运维中</text>
+    </view>
+  </view>
+
+  <!-- 核心数据看板 2x2 -->
+  <view class="stats-grid">
+    <view class="stat-card" bindtap="onGoDevices">
+      <view class="stat-icon-row">
+        <text class="stat-icon">📡</text>
+        <text class="stat-rate" wx:if="{{stats.device.onlineRate !== '--'}}">{{stats.device.onlineRate}}%</text>
+      </view>
+      <view class="tech-num tech-num-blue">{{stats.device.online}}<text class="stat-unit">/{{stats.device.total}}</text></view>
+      <text class="stat-label">设备在线</text>
+    </view>
+    <view class="stat-card" bindtap="onGoWorkorders">
+      <view class="stat-icon-row">
+        <text class="stat-icon">🔧</text>
+        <view class="tech-dot tech-dot-fault" wx:if="{{stats.workOrder.pending > 0}}"></view>
+      </view>
+      <view class="tech-num tech-num-orange">{{stats.workOrder.pending}}</view>
+      <text class="stat-label">待处理工单</text>
+    </view>
+    <view class="stat-card" bindtap="onGoInspection">
+      <view class="stat-icon-row">
+        <text class="stat-icon">✅</text>
+        <text class="stat-rate-text" wx:if="{{stats.inspection.todayDone !== '--'}}">{{stats.inspection.todayDone}}/{{stats.inspection.todayTotal}}</text>
+      </view>
+      <view class="tech-num tech-num-green">{{stats.inspection.normal}}</view>
+      <text class="stat-label">正常巡检</text>
+    </view>
+    <view class="stat-card" bindtap="onGoAlerts">
+      <view class="stat-icon-row">
+        <text class="stat-icon">🔔</text>
+      </view>
+      <view class="tech-num {{stats.alert.unhandled > 0 ? 'tech-num-red' : 'tech-num'}}">{{stats.alert.unhandled}}</view>
+      <text class="stat-label">未处理告警</text>
+    </view>
+  </view>
+
+  <!-- 快捷操作 -->
+  <view class="quick-actions">
+    <view class="action-btn" hover-class="action-btn-hover" bindtap="onGoDevices">
+      <text class="action-icon-text">📡</text>
+      <text class="action-text">设备管理</text>
+    </view>
+    <view class="action-btn" hover-class="action-btn-hover" bindtap="onGoWorkorders">
+      <text class="action-icon-text">🔧</text>
+      <text class="action-text">工单处理</text>
+    </view>
+    <view class="action-btn" hover-class="action-btn-hover" bindtap="onGoInspection">
+      <text class="action-icon-text">✅</text>
+      <text class="action-text">巡检打卡</text>
+    </view>
+  </view>
+
+  <!-- 待处理工单 -->
+  <view class="section-card" wx:if="{{pendingOrders.length > 0}}">
+    <view class="section-header">
+      <text class="section-title">待处理工单</text>
+      <text class="section-link" bindtap="onGoWorkorders">查看全部 ></text>
+    </view>
+    <view
+      class="order-item"
+      wx:for="{{pendingOrders}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onOrderTap"
+    >
+      <view class="order-item-left">
+        <text class="order-device-name">{{item.device_name || '未知设备'}}</text>
+        <text class="order-desc">{{item.description}}</text>
+        <text class="order-time">{{item.created_at}}</text>
+      </view>
+      <view class="tech-tag tech-tag-orange">待接单</view>
+    </view>
+  </view>
+
+  <!-- 待处理工单为空 -->
+  <view class="section-card" wx:if="{{pendingOrders.length === 0}}">
+    <view class="section-header">
+      <text class="section-title">待处理工单</text>
+    </view>
+    <view class="empty-row">
+      <text class="empty-text">暂无待处理工单 🎉</text>
+    </view>
+  </view>
+
+  <!-- 最近巡检记录 -->
+  <view class="section-card">
+    <view class="section-header">
+      <text class="section-title">最近巡检</text>
+      <text class="section-link" bindtap="onGoInspection">查看全部 ></text>
+    </view>
+    <view wx:if="{{recentInspections.length === 0}}" class="empty-row">
+      <text class="empty-text">暂无巡检记录</text>
+    </view>
+    <view
+      class="inspection-item"
+      wx:for="{{recentInspections}}"
+      wx:key="id"
+    >
+      <view class="inspection-item-left">
+        <text class="inspection-device-name">{{item.device_name || '未知设备'}}</text>
+        <text class="inspection-notes">{{item.notes || '无备注'}}</text>
+        <text class="inspection-time">{{item.check_time || item.created_at}}</text>
+      </view>
+      <view class="tech-tag {{item.result === 'normal' ? 'tech-tag-green' : 'tech-tag-red'}}">
+        {{item.result === 'normal' ? '正常' : '异常'}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部留白 -->
+  <view style="height: 180rpx;"></view>
+</view>
+</scroll-view>
+
+<!-- 自定义TabBar -->
+<custom-tabbar />

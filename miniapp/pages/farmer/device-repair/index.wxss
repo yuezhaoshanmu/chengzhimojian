@@ -1,0 +1,351 @@
+/* pages/farmer/device-repair/index.wxss - 大字版设备报修 */
+
+.repair-page {
+  background: #F5F5F0;
+  padding: 24rpx;
+  padding-bottom: 160rpx;
+  box-sizing: border-box;
+}
+
+/* 一键报修大按钮 */
+.repair-hero-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16rpx;
+  height: 120rpx;
+  background: linear-gradient(135deg, #4CAF50, #66BB6A);
+  border-radius: 28rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 28rpx rgba(76, 175, 80, 0.3);
+  transition: transform 0.15s;
+}
+
+.repair-hero-btn-hover {
+  transform: scale(0.97);
+}
+
+.repair-hero-icon {
+  font-size: 48rpx;
+  line-height: 1;
+}
+
+.repair-hero-text {
+  font-size: 40rpx;
+  color: #FFFFFF;
+  font-weight: 700;
+}
+
+/* 表单卡片 */
+.form-card {
+  margin-bottom: 24rpx;
+}
+
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  font-size: 30rpx;
+  color: #2E2E2E;
+  font-weight: 700;
+  margin-bottom: 16rpx;
+}
+
+/* 设备选择器 */
+.device-picker {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28rpx 32rpx;
+  background: #F5F5F0;
+  border-radius: 20rpx;
+  border: 2rpx solid #E8E8E0;
+}
+
+.picker-placeholder {
+  font-size: 30rpx;
+  color: #BDBDBD;
+}
+
+.picker-value {
+  font-size: 30rpx;
+  color: #2E2E2E;
+  font-weight: 600;
+}
+
+.picker-arrow {
+  font-size: 36rpx;
+  color: #BDBDBD;
+}
+
+/* 故障输入 */
+.fault-input {
+  width: 100%;
+  height: 220rpx;
+  background: #F5F5F0;
+  border-radius: 20rpx;
+  padding: 24rpx;
+  font-size: 30rpx;
+  color: #2E2E2E;
+  box-sizing: border-box;
+  border: 2rpx solid #E8E8E0;
+}
+
+.char-count {
+  text-align: right;
+  font-size: 26rpx;
+  color: #BDBDBD;
+  margin-top: 8rpx;
+}
+
+/* 照片上传 */
+.photo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.photo-item {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 16rpx;
+  position: relative;
+  overflow: hidden;
+}
+
+.photo-img {
+  width: 100%;
+  height: 100%;
+}
+
+.photo-remove {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 48rpx;
+  height: 48rpx;
+  background: rgba(0, 0, 0, 0.5);
+  color: #FFFFFF;
+  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 0 0 0 12rpx;
+}
+
+.photo-add {
+  width: 200rpx;
+  height: 200rpx;
+  border-radius: 16rpx;
+  border: 3rpx dashed #BDBDBD;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #F5F5F0;
+}
+
+.add-icon {
+  font-size: 56rpx;
+  color: #BDBDBD;
+  line-height: 1;
+}
+
+.add-text {
+  font-size: 26rpx;
+  color: #BDBDBD;
+  margin-top: 8rpx;
+}
+
+/* 提交按钮 */
+.btn-submit {
+  background: #4CAF50;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 32rpx;
+  border-radius: 24rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  margin-top: 12rpx;
+  min-height: 108rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-submit:active {
+  background: #388E3C;
+}
+
+/* 报修记录 - 大卡片 */
+.repair-item {
+  padding: 28rpx 0;
+  border-bottom: 1rpx solid #E8E8E0;
+}
+
+.repair-item:last-child {
+  border-bottom: none;
+}
+
+.repair-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.repair-device {
+  font-size: 34rpx;
+  color: #2E2E2E;
+  font-weight: 700;
+}
+
+.repair-status {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.tag-warning {
+  background: rgba(255, 152, 0, 0.12);
+  color: #FF9800;
+}
+
+.tag-primary {
+  background: rgba(76, 175, 80, 0.12);
+  color: #4CAF50;
+}
+
+.tag-success {
+  background: rgba(76, 175, 80, 0.12);
+  color: #4CAF50;
+}
+
+.repair-fault {
+  font-size: 30rpx;
+  color: #4A4A4A;
+  margin-bottom: 12rpx;
+  line-height: 1.5;
+}
+
+.repair-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.repair-date {
+  font-size: 26rpx;
+  color: #888888;
+}
+
+.repair-handler {
+  font-size: 26rpx;
+  color: #4CAF50;
+  font-weight: 600;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+}
+
+.modal-content {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 28rpx 28rpx 0 0;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 36rpx 36rpx 24rpx;
+  border-bottom: 1rpx solid #E8E8E0;
+}
+
+.modal-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #2E2E2E;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #888888;
+  padding: 8rpx;
+}
+
+.device-list {
+  padding: 16rpx 36rpx;
+  padding-bottom: calc(36rpx + env(safe-area-inset-bottom));
+}
+
+.device-option {
+  display: flex;
+  align-items: center;
+  padding: 28rpx 20rpx;
+  border-radius: 20rpx;
+  border: 3rpx solid #E8E8E0;
+  margin-bottom: 16rpx;
+  transition: all 0.2s;
+}
+
+.device-option.device-selected {
+  border-color: #4CAF50;
+  background: rgba(76, 175, 80, 0.04);
+}
+
+.device-icon {
+  font-size: 48rpx;
+  margin-right: 20rpx;
+}
+
+.device-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.device-name {
+  font-size: 32rpx;
+  color: #2E2E2E;
+  font-weight: 600;
+}
+
+.device-id {
+  font-size: 26rpx;
+  color: #888888;
+  margin-top: 4rpx;
+}
+
+.device-check {
+  font-size: 36rpx;
+  color: #4CAF50;
+  font-weight: 700;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 80rpx 0;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #888888;
+}

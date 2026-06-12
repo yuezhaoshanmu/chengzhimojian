@@ -1,0 +1,148 @@
+<!-- pages/farmer/orchard/index.wxml - 我的果园 -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+
+  <!-- 页面标题 -->
+  <view class="page-header">
+    <view class="page-title">我的果园</view>
+  </view>
+
+  <!-- 果园列表 -->
+  <view wx:if="{{orchards.length > 0}}" class="orchard-list">
+    <view
+      class="orchard-card"
+      wx:for="{{orchards}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onViewDetail"
+    >
+      <view class="card-top">
+        <view class="orchard-name">{{item.name}}</view>
+        <view class="card-arrow">
+          <text class="arrow-icon">></text>
+        </view>
+      </view>
+      <view class="card-stats">
+        <view class="stat-item">
+          <text class="stat-value">{{item.area}}</text>
+          <text class="stat-label">亩</text>
+        </view>
+        <view class="stat-dot"></view>
+        <view class="stat-item">
+          <text class="stat-value">{{item.tree_count}}</text>
+          <text class="stat-label">棵</text>
+        </view>
+        <view class="stat-dot"></view>
+        <view class="stat-item">
+          <text class="stat-value {{item.device_online_rate >= 80 ? 'text-green' : item.device_online_rate >= 50 ? 'text-orange' : 'text-red'}}">{{item.device_online_rate}}%</text>
+          <text class="stat-label">在线率</text>
+        </view>
+      </view>
+      <view class="card-footer">
+        <view class="footer-item" wx:if="{{item.device_offline > 0}}">
+          <text class="footer-icon offline-icon"></text>
+          <text class="footer-text text-red">{{item.device_offline}}台离线</text>
+        </view>
+        <view class="footer-item">
+          <text class="footer-icon detect-icon"></text>
+          <text class="footer-text">{{item.last_detection_time ? item.last_detection_time : '暂无检测'}}</text>
+        </view>
+        <view class="footer-item" wx:if="{{item.address}}">
+          <text class="footer-icon loc-icon"></text>
+          <text class="footer-text">{{item.address}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{orchards.length === 0}}">
+    <view class="empty-icon-wrap">
+      <text class="empty-icon-text">O</text>
+    </view>
+    <view class="empty-title">你还没有添加果园</view>
+    <view class="empty-desc">点击下方按钮添加您的第一个果园吧</view>
+    <view class="empty-btn" bindtap="onShowAdd">+ 新增果园</view>
+  </view>
+
+  <!-- 新增果园按钮 -->
+  <view class="add-btn-wrap" wx:if="{{orchards.length > 0}}">
+    <view class="add-btn" bindtap="onShowAdd">+ 新增果园</view>
+  </view>
+
+</view>
+</scroll-view>
+
+<!-- 新增果园弹窗 -->
+<view class="modal-mask" wx:if="{{showAdd}}" catchtouchmove="onPreventMove" bindtap="onMaskTap">
+  <view class="modal-content" catchtouchmove="onPreventMove" catchtap="onPreventBubble">
+    <view class="modal-title">新增果园</view>
+    <view class="form-item">
+      <text class="form-label">果园名称</text>
+      <input class="form-input" placeholder="请输入果园名称" value="{{form.name}}" data-field="name" bindinput="onFormInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">面积(亩)</text>
+      <input class="form-input" placeholder="请输入面积" type="digit" value="{{form.area}}" data-field="area" bindinput="onFormInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">果树数量(棵)</text>
+      <input class="form-input" placeholder="请输入果树数量" type="number" value="{{form.tree_count}}" data-field="tree_count" bindinput="onFormInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">位置</text>
+      <input class="form-input" placeholder="如：赣州市安远县" value="{{form.location}}" data-field="location" bindinput="onFormInput" />
+    </view>
+    <view class="form-item">
+      <text class="form-label">详细地址</text>
+      <input class="form-input" placeholder="请输入详细地址" value="{{form.address}}" data-field="address" bindinput="onFormInput" />
+    </view>
+    <view class="modal-actions">
+      <view class="btn-cancel" bindtap="onHideAdd">取消</view>
+      <view class="btn-confirm" bindtap="onSubmitAdd">确定</view>
+    </view>
+  </view>
+</view>
+
+<!-- 果园详情弹窗 -->
+<view class="modal-mask" wx:if="{{showDetail}}" bindtap="onHideDetail">
+  <view class="modal-content" catchtap="">
+    <view class="modal-title">{{currentOrchard.name}}</view>
+    <view class="detail-info">
+      <view class="detail-item">
+        <text class="detail-label">面积</text>
+        <text class="detail-value">{{currentOrchard.area}}亩</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">果树数量</text>
+        <text class="detail-value">{{currentOrchard.tree_count}}棵</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">位置</text>
+        <text class="detail-value">{{currentOrchard.location || '--'}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">地址</text>
+        <text class="detail-value">{{currentOrchard.address || '--'}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">设备在线率</text>
+        <text class="detail-value {{currentOrchard.device_online_rate >= 80 ? 'text-green' : 'text-red'}}">{{currentOrchard.device_online_rate}}%</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">最近检测</text>
+        <text class="detail-value">{{currentOrchard.last_detection_time || '暂无'}}</text>
+      </view>
+      <view class="detail-item">
+        <text class="detail-label">创建时间</text>
+        <text class="detail-value">{{currentOrchard.created_at || '--'}}</text>
+      </view>
+    </view>
+    <view class="modal-actions">
+      <view class="btn-confirm" bindtap="onHideDetail">关闭</view>
+    </view>
+  </view>
+</view>
+
+<!-- 自定义TabBar -->
+<custom-tabbar />

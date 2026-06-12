@@ -1,0 +1,171 @@
+<!-- pages/tech/inspection/index.wxml - 日常运维巡检（深蓝科技风） -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="tech-page">
+  <custom-navbar title="巡检记录" bgColor="#0B1929" textColor="#ffffff" showBack="{{false}}" />
+  <!-- 今日巡检概览 -->
+  <view class="overview-card tech-glow-border">
+    <view class="overview-header">
+      <view class="overview-title-row">
+        <view class="overview-title-bar"></view>
+        <text class="overview-title">今日巡检</text>
+      </view>
+      <text class="overview-date">{{today}}</text>
+    </view>
+    <view class="overview-stats">
+      <view class="overview-stat">
+        <view class="tech-num tech-num-blue">{{todayPlan.total}}</view>
+        <view class="overview-label">计划任务</view>
+      </view>
+      <view class="overview-stat">
+        <view class="tech-num tech-num-green">{{todayPlan.done}}</view>
+        <view class="overview-label">已完成</view>
+      </view>
+      <view class="overview-stat">
+        <view class="tech-num tech-num-orange">{{todayPlan.pending}}</view>
+        <view class="overview-label">待巡检</view>
+      </view>
+    </view>
+    <!-- 巡检打卡按钮 -->
+    <view class="checkin-area" wx:if="{{todayPlan.pending > 0}}">
+      <view class="checkin-btn" bindtap="onQuickCheckin">
+        <view class="checkin-ring"></view>
+        <view class="checkin-inner">
+          <text class="checkin-text">打卡巡检</text>
+        </view>
+      </view>
+      <text class="checkin-hint">到达巡检位置后点击打卡</text>
+    </view>
+  </view>
+
+  <!-- Tab切换 -->
+  <view class="tech-tab-bar">
+    <view class="tech-tab-item {{activeTab === 'plan' ? 'tech-tab-active' : ''}}" bindtap="onTabChange" data-tab="plan">今日计划</view>
+    <view class="tech-tab-item {{activeTab === 'record' ? 'tech-tab-active' : ''}}" bindtap="onTabChange" data-tab="record">巡检记录</view>
+    <view class="tech-tab-item {{activeTab === 'history' ? 'tech-tab-active' : ''}}" bindtap="onTabChange" data-tab="history">历史记录</view>
+  </view>
+
+  <!-- 今日巡检计划 -->
+  <view wx:if="{{activeTab === 'plan'}}">
+    <view class="plan-list">
+      <view class="plan-card tech-card" wx:for="{{planList}}" wx:key="id">
+        <view class="plan-header">
+          <view class="tech-tag tech-tag-{{item.type === 'routine' ? 'blue' : item.type === 'special' ? 'orange' : 'red'}}">{{item.typeText}}</view>
+          <view class="tech-tag tech-tag-{{item.status === 'pending' ? 'orange' : item.status === 'checking' ? 'blue' : 'green'}}">{{item.statusText}}</view>
+        </view>
+        <view class="plan-body">
+          <text class="plan-name">{{item.name}}</text>
+          <text class="plan-location">{{item.location}}</text>
+          <text class="plan-devices">涉及设备：{{item.deviceCount}}台</text>
+        </view>
+        <view class="plan-footer">
+          <text class="plan-time">{{item.planTime}}</text>
+          <view class="plan-actions">
+            <view class="action-btn btn-checkin" wx:if="{{item.status === 'pending'}}" bindtap="onCheckin" data-id="{{item.id}}">打卡巡检</view>
+            <view class="action-btn btn-fill" wx:if="{{item.status === 'checking'}}" bindtap="onFillRecord" data-id="{{item.id}}">填写记录</view>
+            <view class="action-btn btn-done-tag" wx:if="{{item.status === 'done'}}">已完成</view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{planList.length === 0}}" class="tech-empty">
+      <view class="tech-empty-icon">🔍</view>
+      <view class="tech-empty-text">今日暂无巡检计划</view>
+    </view>
+  </view>
+
+  <!-- 巡检记录填报 -->
+  <view wx:if="{{activeTab === 'record'}}">
+    <view class="form-card tech-card" wx:if="{{currentInspection}}">
+      <view class="form-title">巡检记录 - {{currentInspection.name}}</view>
+      <view class="form-section">
+        <view class="form-item">
+          <text class="form-label">巡检设备</text>
+          <text class="form-value">{{currentInspection.deviceCount}}台</text>
+        </view>
+        <view class="form-item">
+          <text class="form-label">巡检位置</text>
+          <text class="form-value">{{currentInspection.location}}</text>
+        </view>
+      </view>
+      <view class="form-section">
+        <view class="form-item-col">
+          <text class="form-label">设备运行状态</text>
+          <view class="radio-group">
+            <view class="radio-item {{recordForm.runStatus === 'normal' ? 'radio-active' : ''}}" bindtap="onRunStatusChange" data-value="normal">正常</view>
+            <view class="radio-item {{recordForm.runStatus === 'abnormal' ? 'radio-active' : ''}}" bindtap="onRunStatusChange" data-value="abnormal">异常</view>
+          </view>
+        </view>
+        <view class="form-item-col">
+          <text class="form-label">固件是否需升级</text>
+          <view class="radio-group">
+            <view class="radio-item {{recordForm.needUpgrade === 'no' ? 'radio-active' : ''}}" bindtap="onUpgradeChange" data-value="no">否</view>
+            <view class="radio-item {{recordForm.needUpgrade === 'yes' ? 'radio-active' : ''}}" bindtap="onUpgradeChange" data-value="yes">是</view>
+          </view>
+        </view>
+        <view class="form-item-col">
+          <text class="form-label">参数调试</text>
+          <view class="radio-group">
+            <view class="radio-item {{recordForm.paramDebug === 'no' ? 'radio-active' : ''}}" bindtap="onParamDebugChange" data-value="no">无需调试</view>
+            <view class="radio-item {{recordForm.paramDebug === 'yes' ? 'radio-active' : ''}}" bindtap="onParamDebugChange" data-value="yes">已调试</view>
+          </view>
+        </view>
+        <view class="form-item-col">
+          <text class="form-label">故障排查</text>
+          <view class="radio-group">
+            <view class="radio-item {{recordForm.faultCheck === 'no' ? 'radio-active' : ''}}" bindtap="onFaultCheckChange" data-value="no">无故障</view>
+            <view class="radio-item {{recordForm.faultCheck === 'yes' ? 'radio-active' : ''}}" bindtap="onFaultCheckChange" data-value="yes">已排查</view>
+          </view>
+        </view>
+      </view>
+      <view class="form-section">
+        <view class="form-item-col">
+          <text class="form-label">巡检备注</text>
+          <textarea class="form-textarea" placeholder="请输入巡检发现的问题及处理情况..." value="{{recordForm.remark}}" bindinput="onRemarkInput" />
+        </view>
+      </view>
+      <view class="form-submit tech-btn-neon" bindtap="onSubmitRecord">提交巡检记录</view>
+    </view>
+    <view wx:if="{{!currentInspection}}" class="tech-empty">
+      <view class="tech-empty-icon">📝</view>
+      <view class="tech-empty-text">请先在"今日计划"中打卡巡检</view>
+    </view>
+  </view>
+
+  <!-- 历史巡检记录 -->
+  <view wx:if="{{activeTab === 'history'}}">
+    <view class="history-list">
+      <view class="history-card tech-card" wx:for="{{historyList}}" wx:key="id">
+        <view class="history-header">
+          <text class="history-name">{{item.name}}</text>
+          <text class="history-date">{{item.date}}</text>
+        </view>
+        <view class="history-body">
+          <view class="history-row">
+            <text class="history-label">巡检位置</text>
+            <text class="history-value">{{item.location}}</text>
+          </view>
+          <view class="history-row">
+            <text class="history-label">设备状态</text>
+            <text class="history-value {{item.runStatus === 'normal' ? 'text-green' : 'text-red'}}">{{item.runStatusText}}</text>
+          </view>
+          <view class="history-row">
+            <text class="history-label">巡检人</text>
+            <text class="history-value">{{item.inspector}}</text>
+          </view>
+          <view class="history-row" wx:if="{{item.remark}}">
+            <text class="history-label">备注</text>
+            <text class="history-value">{{item.remark}}</text>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view wx:if="{{historyList.length === 0}}" class="tech-empty">
+      <view class="tech-empty-icon">📋</view>
+      <view class="tech-empty-text">暂无历史巡检记录</view>
+    </view>
+  </view>
+  </view>
+</scroll-view>
+
+<!-- 自定义TabBar -->
+<custom-tabbar />

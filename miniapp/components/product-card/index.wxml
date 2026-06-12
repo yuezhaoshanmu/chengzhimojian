@@ -1,0 +1,25 @@
+<!-- components/product-card/index.wxml -->
+<view class="product-card" bindtap="onTap">
+  <!-- 商品图片 -->
+  <view class="product-img-wrap">
+    <image class="product-img" src="{{product.image}}" mode="aspectFill" wx:if="{{product.image}}" binderror="onImgError" />
+    <view class="product-img img-placeholder" wx:else><text>橙</text></view>
+  </view>
+  <view class="product-info">
+    <view class="product-name">{{product.name || '赣南脐橙'}}</view>
+    <view class="product-meta">
+      <text class="product-origin">产地：{{product.origin || '赣南'}}</text>
+      <view class="grade-tag tag {{product.grade === 'premium' || product.grade === '优等' ? 'grade-premium' : product.grade === 'medium' || product.grade === '中等' ? 'grade-medium' : 'grade-low'}}">
+        {{product.grade === 'premium' || product.grade === '优等' ? '优等果' : product.grade === 'medium' || product.grade === '中等' ? '中等果' : '次果'}}
+      </view>
+    </view>
+    <view class="product-bottom">
+      <view class="product-price">
+        <text class="price-symbol">¥</text>
+        <text class="price-num">{{product.price || '0.00'}}</text>
+        <text class="price-unit">/{{product.unit || '斤'}}</text>
+      </view>
+      <view class="product-stock">库存：{{product.quantity || 0}}{{product.unit || '斤'}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,74 @@
+backend/datasets/raw/
+backend/datasets/processed/
+backend/dataset/
+backend/datasets/
+backend/outputs/
+backend/runs/
+backend/models/*.pt
+backend/models/*.onnx
+backend/models/**/*.pt
+backend/models/**/*.onnx
+*.pt
+*.onnx
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Node.js
+node_modules/
+dist/
+build/
+.next/
+.nuxt/
+.turbo/
+.cache/
+coverage/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+instance/
+private/
+secrets/
+
+# IDEs
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.swp
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Other caches/outputs
+.trae/
+logs/
+*.log
+uploads/
+storage/
+tmp/
+backend/test_out*.jpg
+backend/dataset/orange_date/**/*.txt
+backend/dataset/orange_date/**/*.cache
+backend/dataset/orange_date/splits/

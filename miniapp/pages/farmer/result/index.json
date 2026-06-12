@@ -1,0 +1,7 @@
+{
+    "navigationBarTitleText": "检测结果",
+    "disableScroll": true,
+    "usingComponents": {
+        "custom-navbar": "/components/custom-navbar/index"
+    }
+}

@@ -1,0 +1,134 @@
+/* pages/farmer/messages/index.wxss - 深蓝+橙色主题 */
+
+.messages-page {
+  background: #EBF0F7;
+  padding-bottom: 160rpx;
+}
+
+/* Tab栏 */
+.tab-bar {
+  display: flex;
+  background: #FFFFFF;
+  padding: 0 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(30, 90, 170, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 28rpx 0 20rpx;
+  font-size: 28rpx;
+  color: #909399;
+  position: relative;
+  transition: color 0.2s;
+}
+
+.tab-item.tab-active {
+  color: #1E5AAA;
+  font-weight: 600;
+}
+
+.tab-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 48rpx;
+  height: 6rpx;
+  background: #E67E22;
+  border-radius: 3rpx;
+}
+
+/* 消息列表 */
+.message-list {
+  padding: 20rpx 24rpx;
+}
+
+.message-card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 16rpx rgba(30, 90, 170, 0.06);
+  transition: all 0.2s;
+}
+
+.message-card.message-unread {
+  border-left: 6rpx solid #E67E22;
+}
+
+.message-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12rpx;
+}
+
+.message-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10rpx;
+  flex: 1;
+}
+
+.unread-dot {
+  width: 16rpx;
+  height: 16rpx;
+  border-radius: 50%;
+  background: #E67E22;
+  flex-shrink: 0;
+}
+
+.message-title {
+  font-size: 30rpx;
+  color: #303133;
+  font-weight: 600;
+  flex: 1;
+}
+
+.message-time {
+  font-size: 24rpx;
+  color: #909399;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.message-content {
+  font-size: 26rpx;
+  color: #606266;
+  line-height: 1.6;
+  margin-bottom: 16rpx;
+}
+
+.message-type-tag {
+  display: flex;
+  align-items: center;
+  gap: 6rpx;
+}
+
+.type-icon {
+  font-size: 24rpx;
+}
+
+.type-text {
+  font-size: 22rpx;
+  color: #1E5AAA;
+  background: rgba(30, 90, 170, 0.08);
+  padding: 2rpx 12rpx;
+  border-radius: 6rpx;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-text {
+  font-size: 30rpx;
+  color: #909399;
+}

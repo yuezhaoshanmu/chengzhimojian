@@ -1,0 +1,70 @@
+{
+    "pages": [
+        "pages/login/index",
+        "pages/farmer/index/index",
+        "pages/farmer/detect/index",
+        "pages/farmer/result/index",
+        "pages/farmer/orchard/index",
+        "pages/farmer/profile/index",
+        "pages/farmer/orders/index",
+        "pages/farmer/device-repair/index",
+        "pages/farmer/messages/index",
+        "pages/buyer/index/index",
+        "pages/buyer/market/index",
+        "pages/buyer/orders/index",
+        "pages/buyer/stats/index",
+        "pages/buyer/shop/index",
+        "pages/buyer/product-detail/index",
+        "pages/buyer/profile/index",
+        "pages/merchant/index/index",
+        "pages/merchant/products/index",
+        "pages/merchant/orders/index",
+        "pages/merchant/stats/index",
+        "pages/farmer/monitor/index",
+        "pages/farmer/detect-image/index",
+        "pages/farmer/detect-video/index",
+        "pages/farmer/warnings/index",
+        "pages/farmer/growth/index",
+        "pages/tech/index/index",
+        "pages/tech/devices/index",
+        "pages/tech/workorders/index",
+        "pages/tech/inspection/index",
+        "pages/tech/ledger/index",
+        "pages/tech/profile/index"
+    ],
+    "window": {
+        "navigationStyle": "custom",
+        "navigationBarTextStyle": "black",
+        "navigationBarTitleText": "橙智眸鉴",
+        "navigationBarBackgroundColor": "#1E5AAA",
+        "backgroundColor": "#EBF0F7"
+    },
+    "tabBar": {
+        "custom": true,
+        "color": "#999999",
+        "selectedColor": "#1E5AAA",
+        "backgroundColor": "#ffffff",
+        "borderStyle": "white",
+        "list": [
+            {
+                "pagePath": "pages/farmer/index/index",
+                "text": "首页"
+            },
+            {
+                "pagePath": "pages/farmer/detect/index",
+                "text": "快速检测"
+            },
+            {
+                "pagePath": "pages/farmer/orchard/index",
+                "text": "我的果园"
+            },
+            {
+                "pagePath": "pages/farmer/profile/index",
+                "text": "个人中心"
+            }
+        ]
+    },
+    "style": "v2",
+    "sitemapLocation": "sitemap.json",
+    "lazyCodeLoading": "requiredComponents"
+}

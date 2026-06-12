@@ -1,0 +1,94 @@
+/* pages/buyer/stats/index.wxss — 数据看板·商务蓝#1A73E8+活力橙#FF6D00 */
+.container { padding: 0; background: #FFFFFF; box-sizing: border-box; padding-bottom: 160rpx; }
+
+/* 时间筛选 */
+.time-filter {
+  display: flex; background: #FFFFFF; padding: 24rpx 24rpx 0; gap: 0;
+}
+.tf-item {
+  flex: 1; text-align: center; padding: 18rpx 0; font-size: 28rpx; color: #606266;
+  font-weight: 500; position: relative;
+}
+.tf-active { color: #1A73E8; font-weight: 700; }
+.tf-active::after {
+  content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%);
+  width: 48rpx; height: 6rpx; background: #1A73E8; border-radius: 3rpx;
+}
+
+/* 顶部数据卡片行 */
+.data-cards {
+  display: flex; gap: 16rpx; padding: 24rpx;
+}
+.data-card {
+  flex: 1; background: #FFFFFF; border-radius: 12rpx; padding: 24rpx 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06); border: 1rpx solid #F0F2F5;
+}
+.dc-label { font-size: 24rpx; color: #909399; margin-bottom: 12rpx; }
+.dc-value { font-size: 36rpx; font-weight: 700; color: #303133; margin-bottom: 8rpx; }
+.dc-trend { font-size: 22rpx; font-weight: 600; }
+.dc-trend-up { color: #43A047; }
+.dc-trend-down { color: #FF6D00; }
+
+/* 通用卡片 */
+.card {
+  background: #FFFFFF; border-radius: 12rpx; padding: 28rpx; margin: 0 24rpx 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.06); border: 1rpx solid #F0F2F5;
+}
+.card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24rpx; }
+.card-title { font-size: 32rpx; font-weight: 700; color: #303133; }
+.card-subtitle { font-size: 24rpx; color: #909399; }
+
+/* 采购趋势折线图 */
+.chart-wrap { width: 100%; height: 320rpx; }
+.trend-canvas { width: 100%; height: 320rpx; }
+
+/* 热销品类排行 */
+.rank-list { display: flex; flex-direction: column; gap: 20rpx; }
+.rank-item { display: flex; align-items: center; }
+.rank-index {
+  width: 44rpx; height: 44rpx; border-radius: 8rpx; display: flex;
+  align-items: center; justify-content: center; font-size: 24rpx; font-weight: 700;
+  margin-right: 16rpx; flex-shrink: 0;
+}
+.rank-index-top { background: #1A73E8; color: #FFFFFF; }
+.rank-index-normal { background: #F5F7FA; color: #909399; }
+.rank-info { flex: 1; }
+.rank-name { font-size: 28rpx; color: #303133; margin-bottom: 8rpx; font-weight: 500; }
+.rank-bar-wrap { height: 10rpx; background: #F5F7FA; border-radius: 5rpx; overflow: hidden; }
+.rank-bar { height: 100%; background: #1A73E8; border-radius: 5rpx; transition: width 0.3s; }
+.rank-val { font-size: 26rpx; font-weight: 700; color: #FF6D00; margin-left: 16rpx; flex-shrink: 0; }
+
+/* 价格走势预测 */
+.price-forecast { display: flex; flex-direction: column; gap: 20rpx; }
+.pf-item { display: flex; align-items: center; }
+.pf-label { font-size: 26rpx; color: #606266; width: 140rpx; flex-shrink: 0; }
+.pf-bar-wrap { flex: 1; height: 16rpx; background: #F5F7FA; border-radius: 8rpx; overflow: hidden; }
+.pf-bar { height: 100%; border-radius: 8rpx; transition: width 0.3s; }
+.pf-value { font-size: 26rpx; font-weight: 700; margin-left: 16rpx; flex-shrink: 0; width: 100rpx; text-align: right; }
+.pf-insight {
+  display: flex; align-items: flex-start; gap: 12rpx; margin-top: 20rpx;
+  padding: 16rpx 20rpx; background: #E8F0FE; border-radius: 8rpx;
+}
+.pf-insight-icon { font-size: 28rpx; flex-shrink: 0; }
+.pf-insight-text { font-size: 24rpx; color: #1A73E8; line-height: 1.6; }
+
+/* 交易流水 */
+.flow-list { display: flex; flex-direction: column; gap: 0; }
+.flow-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 20rpx 0; border-bottom: 1rpx solid #F0F2F5;
+}
+.flow-item:last-child { border-bottom: none; }
+.flow-left { display: flex; align-items: center; gap: 16rpx; flex: 1; }
+.flow-type {
+  font-size: 22rpx; padding: 6rpx 14rpx; border-radius: 6rpx; font-weight: 600;
+  flex-shrink: 0;
+}
+.flow-purchase { background: #E8F0FE; color: #1A73E8; }
+.flow-sale { background: #FFF3E0; color: #FF6D00; }
+.flow-info { flex: 1; }
+.flow-desc { font-size: 28rpx; color: #303133; font-weight: 500; }
+.flow-time { font-size: 22rpx; color: #909399; margin-top: 4rpx; }
+.flow-amount { font-size: 30rpx; font-weight: 700; flex-shrink: 0; margin-left: 16rpx; }
+.flow-amount-out { color: #1A73E8; }
+.flow-amount-in { color: #FF6D00; }

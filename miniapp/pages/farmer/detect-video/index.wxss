@@ -1,0 +1,386 @@
+/* pages/farmer/detect-video/index.wxss */
+
+/* 操作按钮区 */
+.action-card {
+  padding: 24rpx 28rpx;
+}
+
+.action-row {
+  display: flex;
+  justify-content: space-around;
+}
+
+.action-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 280rpx;
+  height: 160rpx;
+  background: #e8f5ec;
+  border: none;
+  border-radius: 16rpx;
+  padding: 0;
+  margin: 0;
+  line-height: 1;
+}
+
+.action-btn::after {
+  border: none;
+}
+
+.action-btn:active {
+  opacity: 0.8;
+}
+
+.action-icon {
+  font-size: 52rpx;
+  margin-bottom: 12rpx;
+}
+
+.action-text {
+  font-size: 26rpx;
+  color: #303133;
+}
+
+/* 视频播放器 */
+.video-wrap {
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin-bottom: 20rpx;
+}
+
+.video-player {
+  width: 100%;
+  height: 420rpx;
+}
+
+/* 关键帧 */
+.keyframes-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 16rpx;
+}
+
+.keyframes-scroll {
+  white-space: nowrap;
+}
+
+.keyframes-list {
+  display: flex;
+  gap: 16rpx;
+  padding-bottom: 8rpx;
+}
+
+.keyframe-item {
+  display: inline-flex;
+  flex-direction: column;
+  width: 180rpx;
+  flex-shrink: 0;
+}
+
+.keyframe-img {
+  width: 180rpx;
+  height: 120rpx;
+  border-radius: 8rpx;
+  border: 2rpx solid #E4E7ED;
+}
+
+.keyframe-time {
+  font-size: 22rpx;
+  color: #909399;
+  margin-top: 6rpx;
+}
+
+.keyframe-label {
+  font-size: 22rpx;
+  color: #F56C6C;
+  font-weight: 500;
+}
+
+/* 检测按钮 */
+.btn-detect-video {
+  width: 100%;
+  height: 88rpx;
+  background: #E67E22;
+  color: #fff;
+  border: none;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+  font-weight: 600;
+  line-height: 88rpx;
+  padding: 0;
+  margin-top: 24rpx;
+}
+
+.btn-detect-video::after {
+  border: none;
+}
+
+.btn-detect-video:active {
+  background: #D35400;
+}
+
+.btn-detect-video[disabled] {
+  background: #C0C4CC;
+}
+
+/* 分析报告 */
+.report-card {
+  border-left: 6rpx solid #1E5AAA;
+}
+
+.report-section {
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #E4E7ED;
+}
+
+.report-section:last-child {
+  border-bottom: none;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #303133;
+  margin-bottom: 20rpx;
+}
+
+.section-icon {
+  font-size: 32rpx;
+  margin-right: 10rpx;
+}
+
+/* 时段时间线 */
+.timeline {
+  padding-left: 24rpx;
+}
+
+.timeline-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 12rpx 0;
+  position: relative;
+}
+
+.timeline-dot {
+  width: 20rpx;
+  height: 20rpx;
+  border-radius: 50%;
+  margin-right: 16rpx;
+  margin-top: 6rpx;
+  flex-shrink: 0;
+}
+
+.dot-danger {
+  background: #F56C6C;
+}
+
+.dot-warning {
+  background: #E6A23C;
+}
+
+.dot-success {
+  background: #67C23A;
+}
+
+.timeline-content {
+  flex: 1;
+}
+
+.timeline-time {
+  font-size: 26rpx;
+  color: #1E5AAA;
+  font-weight: 500;
+  margin-bottom: 4rpx;
+}
+
+.timeline-desc {
+  font-size: 24rpx;
+  color: #606266;
+}
+
+/* 病害统计条 */
+.stat-bars {
+  padding: 0 8rpx;
+}
+
+.stat-bar-item {
+  margin-bottom: 16rpx;
+}
+
+.stat-bar-item:last-child {
+  margin-bottom: 0;
+}
+
+.stat-bar-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8rpx;
+}
+
+.stat-bar-name {
+  font-size: 26rpx;
+  color: #303133;
+}
+
+.stat-bar-value {
+  font-size: 26rpx;
+  color: #E67E22;
+  font-weight: 600;
+}
+
+.stat-bar-track {
+  height: 16rpx;
+  background: #e8f5ec;
+  border-radius: 8rpx;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 8rpx;
+  transition: width 0.3s;
+}
+
+/* 落果统计小卡片 */
+.stat-cards-row {
+  display: flex;
+  gap: 16rpx;
+}
+
+.mini-stat-card {
+  flex: 1;
+  background: #e8f5ec;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  text-align: center;
+}
+
+.mini-stat-value {
+  font-size: 40rpx;
+  font-weight: 700;
+  margin-bottom: 6rpx;
+}
+
+.mini-stat-label {
+  font-size: 22rpx;
+  color: #909399;
+}
+
+/* 果品分级 */
+.grade-chart {
+  padding: 0 8rpx;
+}
+
+.grade-row {
+  display: flex;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.grade-row:last-child {
+  margin-bottom: 0;
+}
+
+.grade-label {
+  width: 100rpx;
+  font-size: 26rpx;
+  color: #303133;
+  flex-shrink: 0;
+}
+
+.grade-bar-wrap {
+  flex: 1;
+  height: 24rpx;
+  background: #e8f5ec;
+  border-radius: 12rpx;
+  overflow: hidden;
+  margin: 0 16rpx;
+}
+
+.grade-bar {
+  height: 100%;
+  border-radius: 12rpx;
+  transition: width 0.3s;
+}
+
+.grade-percent {
+  width: 80rpx;
+  font-size: 26rpx;
+  color: #606266;
+  text-align: right;
+  flex-shrink: 0;
+}
+
+/* 历史记录 */
+.history-item {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #E4E7ED;
+}
+
+.history-item:last-child {
+  border-bottom: none;
+}
+
+.history-thumb {
+  width: 140rpx;
+  height: 100rpx;
+  border-radius: 12rpx;
+  background: #1E5AAA;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.thumb-play {
+  font-size: 36rpx;
+  color: #fff;
+}
+
+.thumb-duration {
+  position: absolute;
+  bottom: 4rpx;
+  right: 6rpx;
+  font-size: 20rpx;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.5);
+  padding: 2rpx 8rpx;
+  border-radius: 4rpx;
+}
+
+.history-info {
+  flex: 1;
+}
+
+.history-title {
+  font-size: 28rpx;
+  color: #303133;
+  font-weight: 500;
+  margin-bottom: 6rpx;
+}
+
+.history-time {
+  font-size: 24rpx;
+  color: #909399;
+  margin-bottom: 4rpx;
+}
+
+.history-meta {
+  font-size: 22rpx;
+  color: #E67E22;
+}
+
+.history-arrow {
+  font-size: 36rpx;
+  color: #C0C4CC;
+  margin-left: 12rpx;
+}

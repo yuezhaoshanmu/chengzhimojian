@@ -1,0 +1,46 @@
+<!-- pages/farmer/messages/index.wxml -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="messages-page">
+  <custom-navbar title="消息通知" />
+  <!-- 顶部Tab -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{currentTab === index ? 'tab-active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="*this"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      <text>{{item}}</text>
+      <view class="tab-line" wx:if="{{currentTab === index}}"></view>
+    </view>
+  </view>
+
+  <!-- 消息列表 -->
+  <view class="message-list">
+    <view wx:if="{{messages.length === 0}}" class="empty-state">
+      <view class="empty-text">暂无消息</view>
+    </view>
+    <view
+      class="message-card {{item.read ? '' : 'message-unread'}}"
+      wx:for="{{messages}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onMessageTap"
+    >
+      <view class="message-header">
+        <view class="message-title-wrap">
+          <view class="unread-dot" wx:if="{{!item.read}}"></view>
+          <text class="message-title">{{item.title}}</text>
+        </view>
+        <text class="message-time">{{item.time}}</text>
+      </view>
+      <view class="message-content">{{item.content}}</view>
+      <view class="message-type-tag">
+        <text class="type-icon">{{item.type === 'order' ? '📦' : item.type === 'device' ? '📡' : item.type === 'repair' ? '🔧' : '📢'}}</text>
+        <text class="type-text">{{item.type === 'order' ? '订单' : item.type === 'device' ? '设备' : item.type === 'repair' ? '运维' : '公告'}}</text>
+      </view>
+    </view>
+  </view>
+</view>
+</scroll-view>

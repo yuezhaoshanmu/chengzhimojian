@@ -1,0 +1,116 @@
+<!-- pages/farmer/result/index.wxml -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+  <custom-navbar title="检测结果" />
+  <!-- 加载中 -->
+  <view class="loading-wrap" wx:if="{{loading}}">
+    <view class="loading-text">加载中...</view>
+  </view>
+
+  <block wx:if="{{!loading && record}}">
+    <!-- 原图展示 -->
+    <view class="card">
+      <view class="card-title">检测原图</view>
+      <image wx:if="{{record.image_path}}" src="{{imageUrl}}" mode="widthFix" class="result-img" />
+      <view wx:else class="result-img img-placeholder">
+        <text>脐橙检测图片</text>
+      </view>
+    </view>
+
+    <view class="card" wx:if="{{annotatedImageUrl}}">
+      <view class="card-title">AI标注图</view>
+      <image src="{{annotatedImageUrl}}" mode="widthFix" class="result-img" />
+    </view>
+
+    <!-- 病虫害结果 -->
+    <view class="card" wx:if="{{type === 'pest'}}">
+      <view class="card-title">病虫害检测结果</view>
+      <view class="result-item">
+        <text class="result-label">病害类型</text>
+        <view class="tag {{record.is_anomalous ? 'tag-danger' : 'tag-success'}}">{{record.pest_type || '未检测到病害'}}</view>
+      </view>
+      <view class="result-item">
+        <text class="result-label">置信度</text>
+        <text class="result-value">{{record.confidencePercent || 0}}%</text>
+      </view>
+      <view class="result-item" wx:if="{{record.orchard_name}}">
+        <text class="result-label">关联果园</text>
+        <text class="result-value-sm">{{record.orchard_name}}</text>
+      </view>
+      <view class="result-item" wx:if="{{record.detector_name}}">
+        <text class="result-label">检测模型</text>
+        <text class="result-value-sm">{{record.detector_name}}</text>
+      </view>
+      <view class="result-item" wx:if="{{record.is_anomalous}}">
+        <text class="result-label">异常状态</text>
+        <view class="tag tag-danger">异常</view>
+      </view>
+    </view>
+
+    <!-- 品质结果 -->
+    <view class="card" wx:if="{{type === 'quality'}}">
+      <view class="card-title">品质检测结果</view>
+      <view class="result-item">
+        <text class="result-label">品质等级</text>
+        <view class="tag {{record.grade === '优等' ? 'tag-success' : record.grade === '中等' ? 'tag-warning' : 'tag-danger'}}">
+          {{record.grade || '未评级'}}
+        </view>
+      </view>
+      <view class="result-item" wx:if="{{record.fruit_size}}">
+        <text class="result-label">果实规格</text>
+        <text class="result-value-sm">{{record.fruit_size}}</text>
+      </view>
+      <view class="result-item" wx:if="{{record.sweetness}}">
+        <text class="result-label">甜度</text>
+        <text class="result-value">{{record.sweetness}}</text>
+      </view>
+      <view class="score-list">
+        <view class="score-item">
+          <text class="score-label">完整度</text>
+          <view class="score-bar">
+            <view class="score-fill" style="width: {{record.completeness || 0}}%"></view>
+          </view>
+          <text class="score-num">{{record.completeness || 0}}</text>
+        </view>
+        <view class="score-item">
+          <text class="score-label">色泽饱和</text>
+          <view class="score-bar">
+            <view class="score-fill" style="width: {{record.color_saturation || 0}}%"></view>
+          </view>
+          <text class="score-num">{{record.color_saturation || 0}}</text>
+        </view>
+        <view class="score-item">
+          <text class="score-label">大小评分</text>
+          <view class="score-bar">
+            <view class="score-fill" style="width: {{record.size_score || 0}}%"></view>
+          </view>
+          <text class="score-num">{{record.size_score || 0}}</text>
+        </view>
+        <view class="score-item">
+          <text class="score-label">圆整度</text>
+          <view class="score-bar">
+            <view class="score-fill" style="width: {{record.roundness || 0}}%"></view>
+          </view>
+          <text class="score-num">{{record.roundness || 0}}</text>
+        </view>
+      </view>
+      <view class="result-item" wx:if="{{record.defect_ratio !== undefined}}">
+        <text class="result-label">缺陷率</text>
+        <text class="result-value">{{record.defect_ratio}}%</text>
+      </view>
+    </view>
+
+    <!-- 操作按钮 -->
+    <view class="action-area">
+      <view class="btn-primary" bindtap="onPublishProduct" wx:if="{{type === 'quality'}}">
+        发布品质货源
+      </view>
+    </view>
+  </block>
+
+  <!-- 无数据 -->
+  <view class="empty-state" wx:if="{{!loading && !record}}">
+    <view class="empty-text">未找到检测记录</view>
+  </view>
+</view>
+</scroll-view>

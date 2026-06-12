@@ -1,0 +1,314 @@
+/* pages/farmer/orchard/index.wxss - 我的果园 */
+
+.page-header {
+  padding: 24rpx 32rpx 16rpx;
+}
+
+.page-title {
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #212121;
+}
+
+/* 果园列表 */
+.orchard-list {
+  padding: 0 32rpx;
+}
+
+.orchard-card {
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 24rpx;
+}
+
+.orchard-name {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #212121;
+}
+
+.card-arrow {
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arrow-icon {
+  font-size: 32rpx;
+  color: #BDBDBD;
+  font-weight: 300;
+}
+
+/* 统计数据行 */
+.card-stats {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 0;
+  border-top: 1rpx solid #F5F5F5;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.stat-item {
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+}
+
+.stat-value {
+  font-size: 36rpx;
+  font-weight: 700;
+  color: #212121;
+  margin-right: 4rpx;
+}
+
+.stat-label {
+  font-size: 24rpx;
+  color: #757575;
+}
+
+.stat-dot {
+  width: 6rpx;
+  height: 6rpx;
+  border-radius: 50%;
+  background: #E0E0E0;
+}
+
+/* 底部信息 */
+.card-footer {
+  padding-top: 20rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx 32rpx;
+}
+
+.footer-item {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.footer-icon {
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+}
+
+.offline-icon {
+  background: #D32F2F;
+}
+
+.detect-icon {
+  background: #FF7A00;
+}
+
+.loc-icon {
+  background: #4CAF50;
+}
+
+.footer-text {
+  font-size: 24rpx;
+  color: #757575;
+}
+
+/* 颜色工具类 */
+.text-green {
+  color: #4CAF50;
+}
+
+.text-orange {
+  color: #F57F17;
+}
+
+.text-red {
+  color: #D32F2F;
+}
+
+/* 空状态 */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 32rpx 0;
+}
+
+.empty-icon-wrap {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: rgba(255, 122, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 32rpx;
+}
+
+.empty-icon-text {
+  font-size: 64rpx;
+  color: #FF7A00;
+  font-weight: 700;
+}
+
+.empty-title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #212121;
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: 28rpx;
+  color: #757575;
+  margin-bottom: 48rpx;
+}
+
+.empty-btn {
+  width: 60%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: #FF7A00;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 16rpx;
+}
+
+/* 新增果园按钮 */
+.add-btn-wrap {
+  padding: 32rpx;
+  padding-bottom: 200rpx;
+}
+
+.add-btn {
+  width: 100%;
+  height: 88rpx;
+  line-height: 88rpx;
+  text-align: center;
+  background: #FF7A00;
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: 600;
+  border-radius: 16rpx;
+}
+
+/* 弹窗样式 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-content {
+  width: 620rpx;
+  background: #FFFFFF;
+  border-radius: 28rpx;
+  padding: 48rpx;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #212121;
+  text-align: center;
+  margin-bottom: 36rpx;
+}
+
+.form-item {
+  margin-bottom: 28rpx;
+}
+
+.form-label {
+  font-size: 28rpx;
+  color: #757575;
+  font-weight: 500;
+  margin-bottom: 12rpx;
+  display: block;
+}
+
+.form-input {
+  width: 100%;
+  height: 80rpx;
+  border: 1rpx solid #E0E0E0;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  font-size: 30rpx;
+  color: #212121;
+  box-sizing: border-box;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 36rpx;
+}
+
+.btn-cancel {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: #F5F5F5;
+  color: #424242;
+  font-size: 30rpx;
+  border-radius: 12rpx;
+}
+
+.btn-confirm {
+  flex: 1;
+  height: 80rpx;
+  line-height: 80rpx;
+  text-align: center;
+  background: #FF7A00;
+  color: #FFFFFF;
+  font-size: 30rpx;
+  font-weight: 600;
+  border-radius: 12rpx;
+}
+
+/* 详情弹窗 */
+.detail-info {
+  padding: 0 8rpx;
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F5F5F5;
+}
+
+.detail-item:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 28rpx;
+  color: #757575;
+}
+
+.detail-value {
+  font-size: 28rpx;
+  color: #212121;
+  font-weight: 600;
+}

@@ -1,0 +1,148 @@
+<!-- pages/tech/ledger/index.wxml - 设备台账 -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+  <custom-navbar title="运维台账" />
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <text class="search-icon">🔍</text>
+      <input class="search-input" placeholder="搜索设备名称/编号" value="{{searchKey}}" bindinput="onSearchInput" bindconfirm="onSearch" />
+    </view>
+  </view>
+
+  <!-- 分类筛选 -->
+  <view class="category-bar">
+    <view class="category-item {{activeCategory === 'all' ? 'category-active' : ''}}" bindtap="onCategoryChange" data-cat="all">全部</view>
+    <view class="category-item {{activeCategory === 'sensor' ? 'category-active' : ''}}" bindtap="onCategoryChange" data-cat="sensor">传感器</view>
+    <view class="category-item {{activeCategory === 'terminal' ? 'category-active' : ''}}" bindtap="onCategoryChange" data-cat="terminal">检测终端</view>
+    <view class="category-item {{activeCategory === 'camera' ? 'category-active' : ''}}" bindtap="onCategoryChange" data-cat="camera">摄像头</view>
+    <view class="category-item {{activeCategory === 'other' ? 'category-active' : ''}}" bindtap="onCategoryChange" data-cat="other">其他</view>
+  </view>
+
+  <!-- 设备统计 -->
+  <view class="ledger-stats">
+    <view class="ledger-stat-item">
+      <text class="ledger-stat-num">{{filteredDevices.length}}</text>
+      <text class="ledger-stat-label">设备数量</text>
+    </view>
+    <view class="ledger-stat-item">
+      <text class="ledger-stat-num green">{{stats.normalCount}}</text>
+      <text class="ledger-stat-label">运行正常</text>
+    </view>
+    <view class="ledger-stat-item">
+      <text class="ledger-stat-num orange">{{stats.maintainCount}}</text>
+      <text class="ledger-stat-label">待维保</text>
+    </view>
+  </view>
+
+  <!-- 设备档案卡片列表 -->
+  <view class="ledger-list">
+    <view class="ledger-card" wx:for="{{filteredDevices}}" wx:key="id" bindtap="onDeviceTap" data-id="{{item.id}}">
+      <view class="ledger-card-header">
+        <view class="ledger-device-type type-{{item.category}}">{{item.categoryText}}</view>
+        <view class="ledger-device-status status-{{item.runStatus}}">{{item.runStatusText}}</view>
+      </view>
+      <view class="ledger-card-body">
+        <view class="ledger-device-name">{{item.name}}</view>
+        <view class="ledger-device-model">型号：{{item.model}}</view>
+        <view class="ledger-info-grid">
+          <view class="ledger-info-item">
+            <text class="info-label">安装时间</text>
+            <text class="info-value">{{item.installDate}}</text>
+          </view>
+          <view class="ledger-info-item">
+            <text class="info-label">安装位置</text>
+            <text class="info-value">{{item.location}}</text>
+          </view>
+          <view class="ledger-info-item">
+            <text class="info-label">维保次数</text>
+            <text class="info-value">{{item.maintainCount}}次</text>
+          </view>
+          <view class="ledger-info-item">
+            <text class="info-label">上次维保</text>
+            <text class="info-value">{{item.lastMaintain}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="ledger-card-footer">
+        <text class="ledger-sn">SN: {{item.sn}}</text>
+        <text class="ledger-detail-link">查看详情 →</text>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{filteredDevices.length === 0}}" class="empty-state">
+    <view class="empty-icon">📖</view>
+    <view class="empty-text">未找到匹配的设备</view>
+  </view>
+</view>
+</scroll-view>
+
+<!-- 设备详情弹窗 -->
+<view class="modal-mask" wx:if="{{showDetail}}" bindtap="onCloseDetail">
+  <view class="modal-content" catchtap="">
+    <view class="modal-header">
+      <text class="modal-title">设备档案</text>
+      <text class="modal-close" bindtap="onCloseDetail">✕</text>
+    </view>
+    <scroll-view class="modal-body" scroll-y wx:if="{{currentDevice}}">
+      <!-- 基本信息 -->
+      <view class="detail-section">
+        <view class="detail-section-title">基本信息</view>
+        <view class="detail-row">
+          <text class="detail-label">设备名称</text>
+          <text class="detail-value">{{currentDevice.name}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">设备型号</text>
+          <text class="detail-value">{{currentDevice.model}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">设备编号</text>
+          <text class="detail-value">{{currentDevice.sn}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">设备分类</text>
+          <text class="detail-value">{{currentDevice.categoryText}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">安装位置</text>
+          <text class="detail-value">{{currentDevice.location}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">安装时间</text>
+          <text class="detail-value">{{currentDevice.installDate}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">运行状态</text>
+          <text class="detail-value status-{{currentDevice.runStatus}}">{{currentDevice.runStatusText}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">固件版本</text>
+          <text class="detail-value">{{currentDevice.firmware}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">质保到期</text>
+          <text class="detail-value">{{currentDevice.warrantyEnd}}</text>
+        </view>
+      </view>
+
+      <!-- 维保记录时间线 -->
+      <view class="detail-section">
+        <view class="detail-section-title">维保记录</view>
+        <view wx:if="{{currentDevice.maintainRecords.length === 0}}" class="no-record">暂无维保记录</view>
+        <view class="timeline" wx:else>
+          <view class="timeline-item" wx:for="{{currentDevice.maintainRecords}}" wx:key="date">
+            <view class="timeline-dot"></view>
+            <view class="timeline-content">
+              <view class="timeline-date">{{item.date}}</view>
+              <view class="timeline-type type-{{item.type}}">{{item.typeText}}</view>
+              <view class="timeline-desc">{{item.desc}}</view>
+              <view class="timeline-operator">操作人：{{item.operator}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

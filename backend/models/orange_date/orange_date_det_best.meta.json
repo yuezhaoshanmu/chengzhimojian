@@ -1,0 +1,10 @@
+{
+  "deployed_at": "2026-06-11 21:09:15",
+  "previous_weight": "D:\\桌面\\橙智眸鉴\\backend\\runs\\detect\\continue_leaves_v2\\weights\\best.pt",
+  "new_best_pt": "D:\\桌面\\橙智眸鉴\\backend\\runs\\train\\continue_train_next_round_20260611_210719\\weights\\best.pt",
+  "new_last_pt": "D:\\桌面\\橙智眸鉴\\backend\\runs\\train\\continue_train_next_round_20260611_210719\\weights\\last.pt",
+  "deployed_model": "D:\\桌面\\橙智眸鉴\\backend\\models\\orange_date\\orange_date_det_best.pt",
+  "backup_previous_deployed_model": "D:\\桌面\\橙智眸鉴\\backend\\models\\orange_date\\orange_date_det_best_prev_20260611_210915.pt",
+  "data_yaml": "D:\\桌面\\橙智眸鉴\\backend\\dataset\\orange_date\\splits\\continue_train_next_round\\data.yaml",
+  "split_summary": "D:\\桌面\\橙智眸鉴\\backend\\dataset\\orange_date\\splits\\continue_train_next_round\\split_summary.json"
+}

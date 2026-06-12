@@ -1,0 +1,9 @@
+{
+    "navigationBarTitleText": "快速检测",
+    "navigationBarBackgroundColor": "#FF7A00",
+    "navigationBarTextStyle": "white",
+    "disableScroll": true,
+    "usingComponents": {
+        "custom-tabbar": "/components/custom-tabbar/index"
+    }
+}

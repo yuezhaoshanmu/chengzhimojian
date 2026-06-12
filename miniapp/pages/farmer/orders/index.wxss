@@ -1,0 +1,263 @@
+/* pages/farmer/orders/index.wxss - 大字版订单管理 */
+
+.orders-page {
+  background: #F5F5F0;
+  padding-bottom: 160rpx;
+}
+
+/* Tab栏 - 大按钮 */
+.tab-bar {
+  display: flex;
+  background: #FFFFFF;
+  padding: 0 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(76, 175, 80, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.tab-item {
+  flex: 1;
+  text-align: center;
+  padding: 32rpx 0 24rpx;
+  font-size: 32rpx;
+  color: #888888;
+  position: relative;
+  transition: color 0.2s;
+  font-weight: 600;
+}
+
+.tab-item.tab-active {
+  color: #4CAF50;
+  font-weight: 700;
+}
+
+.tab-line {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 56rpx;
+  height: 6rpx;
+  background: #FF9800;
+  border-radius: 3rpx;
+}
+
+/* 订单列表 */
+.order-list {
+  padding: 20rpx 24rpx;
+}
+
+.order-card {
+  margin-bottom: 20rpx;
+}
+
+.order-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #E8E8E0;
+}
+
+.order-buyer {
+  font-size: 34rpx;
+  font-weight: 700;
+  color: #2E2E2E;
+}
+
+.order-status {
+  display: inline-block;
+  padding: 8rpx 20rpx;
+  border-radius: 12rpx;
+  font-size: 26rpx;
+  font-weight: 700;
+}
+
+.tag-warning {
+  background: rgba(255, 152, 0, 0.12);
+  color: #FF9800;
+}
+
+.tag-primary {
+  background: rgba(76, 175, 80, 0.12);
+  color: #4CAF50;
+}
+
+.tag-success {
+  background: rgba(76, 175, 80, 0.12);
+  color: #4CAF50;
+}
+
+.tag-danger {
+  background: rgba(244, 67, 54, 0.12);
+  color: #F44336;
+}
+
+.order-card-mid {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.order-product {
+  font-size: 30rpx;
+  color: #4A4A4A;
+  font-weight: 600;
+}
+
+.order-qty {
+  font-size: 30rpx;
+  color: #888888;
+}
+
+.order-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #E8E8E0;
+}
+
+.order-date {
+  font-size: 26rpx;
+  color: #888888;
+}
+
+.order-amount {
+  font-size: 36rpx;
+  color: #FF9800;
+  font-weight: 700;
+}
+
+/* 弹窗 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.modal-content {
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 28rpx 28rpx 0 0;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 36rpx 36rpx 24rpx;
+  border-bottom: 1rpx solid #E8E8E0;
+}
+
+.modal-title {
+  font-size: 38rpx;
+  font-weight: 700;
+  color: #2E2E2E;
+}
+
+.modal-close {
+  font-size: 40rpx;
+  color: #888888;
+  padding: 8rpx;
+}
+
+.modal-body {
+  padding: 24rpx 36rpx;
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx 0;
+  border-bottom: 1rpx solid #F5F5F0;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 30rpx;
+  color: #888888;
+}
+
+.detail-value {
+  font-size: 30rpx;
+  color: #2E2E2E;
+  text-align: right;
+  max-width: 400rpx;
+  font-weight: 600;
+}
+
+.amount-highlight {
+  color: #FF9800;
+  font-weight: 700;
+  font-size: 36rpx;
+}
+
+.modal-footer {
+  display: flex;
+  gap: 20rpx;
+  padding: 24rpx 36rpx;
+  padding-bottom: calc(24rpx + env(safe-area-inset-bottom));
+  border-top: 1rpx solid #E8E8E0;
+}
+
+.btn {
+  flex: 1;
+  text-align: center;
+  padding: 28rpx 0;
+  border-radius: 20rpx;
+  font-size: 34rpx;
+  font-weight: 600;
+  min-height: 100rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-confirm {
+  background: #4CAF50;
+  color: #FFFFFF;
+}
+
+.btn-confirm:active {
+  background: #388E3C;
+}
+
+.btn-reject {
+  background: rgba(244, 67, 54, 0.08);
+  color: #F44336;
+  border: 2rpx solid rgba(244, 67, 54, 0.2);
+}
+
+.btn-close {
+  background: #F5F5F0;
+  color: #4A4A4A;
+}
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 120rpx 0;
+}
+
+.empty-text {
+  font-size: 32rpx;
+  color: #888888;
+}

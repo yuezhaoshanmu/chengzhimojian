@@ -1,0 +1,8 @@
+{
+    "navigationBarTitleText": "图片AI自测",
+    "navigationBarBackgroundColor": "#1E5AAA",
+    "disableScroll": true,
+    "usingComponents": {
+        "custom-navbar": "/components/custom-navbar/index"
+    }
+}

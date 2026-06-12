@@ -1,0 +1,214 @@
+<!-- pages/buyer/product-detail/index.wxml - 商品详情页（拼多多风格完整版） -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="detail-page">
+  <custom-navbar title="" />
+
+  <!-- 1. 商品主图区 -->
+  <view class="img-section">
+    <image class="product-img" src="{{product.image}}" mode="aspectFill" bindtap="onPreviewImage" />
+    <view class="img-indicator">1/1</view>
+  </view>
+
+  <!-- 2. 价格与品质标签区 -->
+  <view class="price-section">
+    <view class="price-row">
+      <text class="price-symbol">¥</text>
+      <text class="price-value">{{product.price}}</text>
+      <text class="price-unit">/{{product.unit}}</text>
+    </view>
+    <view class="grade-tag {{gradeClass}}">{{product.grade}}</view>
+  </view>
+
+  <!-- 服务承诺条 -->
+  <view class="service-bar">
+    <view class="service-item">
+      <view class="service-dot"></view>
+      <text>果园直供</text>
+    </view>
+    <view class="service-item">
+      <view class="service-dot"></view>
+      <text>产地直发</text>
+    </view>
+    <view class="service-item">
+      <view class="service-dot"></view>
+      <text>支持批量采购</text>
+    </view>
+  </view>
+
+  <!-- 商品标题区 -->
+  <view class="title-section">
+    <view class="title-row">
+      <view class="title-tag" wx:if="{{product.type === 'source'}}">果园直供</view>
+      <view class="title-tag title-tag-retail" wx:else>零售</view>
+      <text class="product-name">{{product.name}}</text>
+    </view>
+  </view>
+
+  <!-- 3. 店铺介绍区 -->
+  <view class="shop-section">
+    <view class="shop-header">
+      <view class="shop-avatar">
+        <text class="shop-avatar-icon">🍊</text>
+      </view>
+      <view class="shop-info">
+        <view class="shop-name">{{shopInfo.name}}</view>
+        <view class="shop-rating">
+          <text class="shop-rating-stars">★★★★★</text>
+          <text class="shop-rating-text">全店总售{{shopInfo.totalSold}}斤+</text>
+        </view>
+      </view>
+      <view class="shop-enter" bindtap="onEnterShop">
+        <text>进店逛逛</text>
+        <text class="shop-enter-arrow">›</text>
+      </view>
+    </view>
+    <view class="shop-stats">
+      <view class="shop-stat-item">
+        <text class="shop-stat-val">{{shopInfo.recentReviews}}条</text>
+        <text class="shop-stat-label">近30天好评</text>
+      </view>
+      <view class="shop-stat-divider"></view>
+      <view class="shop-stat-item">
+        <text class="shop-stat-val">{{shopInfo.recentSold}}斤</text>
+        <text class="shop-stat-label">近30天已拼</text>
+      </view>
+      <view class="shop-stat-divider"></view>
+      <view class="shop-stat-item">
+        <text class="shop-stat-val">{{shopInfo.approved}}人</text>
+        <text class="shop-stat-label">认可店铺</text>
+      </view>
+    </view>
+    <view class="shop-guarantee">
+      <view class="sg-item" wx:for="{{shopGuarantees}}" wx:key="index">
+        <view class="sg-check"></view>
+        <text>{{item}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 4. 商品详情展示区 -->
+  <view class="detail-section">
+    <!-- 商品基础信息栏 -->
+    <view class="detail-info-table">
+      <view class="dit-row">
+        <text class="dit-label">品种</text>
+        <text class="dit-value">{{product.name}}</text>
+      </view>
+      <view class="dit-row">
+        <text class="dit-label">产地</text>
+        <text class="dit-value">{{product.origin}}</text>
+      </view>
+      <view class="dit-row">
+        <text class="dit-label">发货地</text>
+        <text class="dit-value">江西赣州{{product.origin}}产地仓</text>
+      </view>
+    </view>
+
+    <!-- 商品主视觉海报 -->
+    <view class="detail-poster">
+      <view class="poster-title">赣南{{product.origin}}脐橙 · 正宗产地直供</view>
+      <view class="poster-subtitle">现摘现发 · 糖度达标 · 坏果包赔</view>
+      <image class="poster-img" src="{{product.image}}" mode="aspectFill" />
+    </view>
+
+    <!-- 卖点文案 -->
+    <view class="detail-selling-points">
+      <view class="sp-item" wx:for="{{sellingPoints}}" wx:key="index">
+        <view class="sp-num">{{index + 1}}</view>
+        <view class="sp-content">
+          <text class="sp-title">{{item.title}}</text>
+          <text class="sp-desc">{{item.desc}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 已售提示条 -->
+    <view class="detail-sold-bar">
+      <text class="dsb-fire">🔥</text>
+      <text class="dsb-text">该商品已售{{product.quantity}}斤，可立即采购</text>
+      <view class="dsb-btn" catchtap="onQuickOrder">直接采购</view>
+    </view>
+  </view>
+
+  <!-- 5. 用户评价&晒单区 -->
+  <view class="review-section">
+    <!-- 评价标题栏 -->
+    <view class="review-header">
+      <text class="review-title">商品评价({{reviewData.total}})</text>
+      <view class="review-more" bindtap="onViewAllReviews">
+        <text>查看全部</text>
+        <text class="review-more-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 用户评价列表 -->
+    <view class="review-list">
+      <view class="review-item" wx:for="{{reviewData.list}}" wx:key="index">
+        <view class="ri-top">
+          <view class="ri-avatar">{{item.avatar}}</view>
+          <view class="ri-user-info">
+            <text class="ri-name">{{item.name}}</text>
+            <text class="ri-tag">{{item.tag}}</text>
+          </view>
+        </view>
+        <text class="ri-content">{{item.content}}</text>
+      </view>
+    </view>
+
+    <!-- 精选晒单 -->
+    <view class="photo-section">
+      <view class="photo-header">
+        <text class="photo-title">精选晒图({{reviewData.photoCount}})</text>
+        <view class="photo-more" bindtap="onViewAllPhotos">
+          <text>查看全部</text>
+          <text class="photo-more-arrow">›</text>
+        </view>
+      </view>
+      <scroll-view scroll-x class="photo-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="photo-list">
+          <image class="photo-item" wx:for="{{reviewData.photos}}" wx:key="index" src="{{item}}" mode="aspectFill" />
+          <view class="photo-item photo-item-more">
+            <text class="photo-more-count">共{{reviewData.photoCount}}张</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 店铺评价标签 -->
+    <view class="shop-review-section">
+      <view class="shop-review-header">
+        <text class="shop-review-title">该店铺评价(1万+)</text>
+        <view class="shop-review-more">
+          <text>查看全部</text>
+          <text class="shop-review-more-arrow">›</text>
+        </view>
+      </view>
+      <view class="shop-tags">
+        <view class="shop-tag" wx:for="{{shopTags}}" wx:key="index">{{item}}</view>
+      </view>
+    </view>
+  </view>
+</view>
+</scroll-view>
+
+<!-- 6. 底部操作栏 -->
+<view class="bottom-bar">
+  <view class="bar-icons">
+    <view class="bar-icon-item" bindtap="onEnterShop">
+      <view class="bar-icon bar-icon-shop"></view>
+      <text class="bar-icon-text">店铺</text>
+    </view>
+    <view class="bar-icon-item" bindtap="onFavorite">
+      <view class="bar-icon bar-icon-fav {{isFav ? 'bar-icon-fav-active' : ''}}"></view>
+      <text class="bar-icon-text">收藏</text>
+    </view>
+    <view class="bar-icon-item" bindtap="onContact">
+      <view class="bar-icon bar-icon-service"></view>
+      <text class="bar-icon-text">客服</text>
+    </view>
+  </view>
+  <view class="bar-btns">
+    <view class="bar-btn bar-btn-cart" bindtap="onAddCart">加入采购单</view>
+    <view class="bar-btn bar-btn-order" bindtap="onQuickOrder">立即下单</view>
+  </view>
+</view>

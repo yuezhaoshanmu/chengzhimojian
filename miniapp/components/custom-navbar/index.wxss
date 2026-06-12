@@ -1,0 +1,54 @@
+/* 自定义导航栏组件样式 */
+.custom-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9999;
+  border-bottom: 1rpx solid #e5e5e5;
+}
+
+.navbar-content {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16rpx;
+  position: relative;
+}
+
+.navbar-back {
+  width: 80rpx;
+  height: 80rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 8rpx;
+  z-index: 1;
+}
+
+.back-icon {
+  font-size: 52rpx;
+  color: #333333;
+  font-weight: 300;
+  line-height: 1;
+}
+
+.navbar-title {
+  flex: 1;
+  text-align: center;
+  overflow: hidden;
+}
+
+.title-text {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333333;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.navbar-right {
+  width: 80rpx;
+}

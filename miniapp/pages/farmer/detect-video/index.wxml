@@ -1,0 +1,160 @@
+<!-- pages/farmer/detect-video/index.wxml -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+  <custom-navbar title="视频检测" />
+  <!-- 顶部操作按钮 -->
+  <view class="card action-card">
+    <view class="action-row">
+      <button class="action-btn btn-record" bindtap="onRecordVideo">
+        <view class="action-icon">🎥</view>
+        <view class="action-text">拍摄视频</view>
+      </button>
+      <button class="action-btn btn-local" bindtap="onChooseVideo">
+        <view class="action-icon">📁</view>
+        <view class="action-text">本地视频</view>
+      </button>
+    </view>
+  </view>
+
+  <!-- 视频播放窗口 -->
+  <view class="card" wx:if="{{videoSrc}}">
+    <view class="card-title">视频预览</view>
+    <view class="video-wrap">
+      <video
+        id="detectVideo"
+        src="{{videoSrc}}"
+        class="video-player"
+        controls
+        object-fit="contain"
+        show-center-play-btn
+        enable-progress-gesture
+      />
+    </view>
+    <!-- 关键帧病害标注预览 -->
+    <view class="keyframes" wx:if="{{keyframes.length > 0}}">
+      <view class="keyframes-title">关键帧病害标注</view>
+      <scroll-view scroll-x class="keyframes-scroll">
+        <view class="keyframes-list">
+          <view class="keyframe-item" wx:for="{{keyframes}}" wx:key="time" data-index="{{index}}" bindtap="onKeyframeTap">
+            <image src="{{item.imageUrl}}" mode="aspectFill" class="keyframe-img" />
+            <view class="keyframe-time">{{item.time}}</view>
+            <view class="keyframe-label">{{item.label}}</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+    <!-- 检测按钮 -->
+    <button class="btn-detect-video" bindtap="onSubmitDetect" disabled="{{detecting}}">
+      {{detecting ? '分析中...' : '提交视频分析'}}
+    </button>
+  </view>
+
+  <!-- 分析报告 -->
+  <view class="card report-card" wx:if="{{report}}">
+    <view class="card-title">视频分析报告</view>
+
+    <!-- 病害出现时段 -->
+    <view class="report-section">
+      <view class="section-title">
+        <view class="section-icon">⏱️</view>
+        <text>病害出现时段</text>
+      </view>
+      <view class="timeline">
+        <view class="timeline-item" wx:for="{{report.timeSegments}}" wx:key="index">
+          <view class="timeline-dot {{item.severity === 'high' ? 'dot-danger' : item.severity === 'medium' ? 'dot-warning' : 'dot-success'}}"></view>
+          <view class="timeline-content">
+            <view class="timeline-time">{{item.start}} - {{item.end}}</view>
+            <view class="timeline-desc">{{item.disease}} (置信度{{item.confidence}}%)</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 病害种类统计 -->
+    <view class="report-section">
+      <view class="section-title">
+        <view class="section-icon">🔬</view>
+        <text>病害种类统计</text>
+      </view>
+      <view class="stat-bars">
+        <view class="stat-bar-item" wx:for="{{report.diseaseStats}}" wx:key="name">
+          <view class="stat-bar-header">
+            <view class="stat-bar-name">{{item.name}}</view>
+            <view class="stat-bar-value">{{item.count}}次</view>
+          </view>
+          <view class="stat-bar-track">
+            <view class="stat-bar-fill" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 落果数量 -->
+    <view class="report-section">
+      <view class="section-title">
+        <view class="section-icon">🍎</view>
+        <text>落果数量统计</text>
+      </view>
+      <view class="stat-cards-row">
+        <view class="mini-stat-card">
+          <view class="mini-stat-value text-danger">{{report.fallCount.total}}</view>
+          <view class="mini-stat-label">落果总数</view>
+        </view>
+        <view class="mini-stat-card">
+          <view class="mini-stat-value text-warning">{{report.fallCount.diseased}}</view>
+          <view class="mini-stat-label">病害落果</view>
+        </view>
+        <view class="mini-stat-card">
+          <view class="mini-stat-value text-success">{{report.fallCount.natural}}</view>
+          <view class="mini-stat-label">自然落果</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 果品分级统计 -->
+    <view class="report-section">
+      <view class="section-title">
+        <view class="section-icon">⭐</view>
+        <text>果品分级统计</text>
+      </view>
+      <view class="grade-chart">
+        <view class="grade-row" wx:for="{{report.grades}}" wx:key="name">
+          <view class="grade-label">{{item.name}}</view>
+          <view class="grade-bar-wrap">
+            <view class="grade-bar" style="width: {{item.percent}}%; background: {{item.color}};"></view>
+          </view>
+          <view class="grade-percent">{{item.percent}}%</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="card">
+    <view class="card-title">历史视频检测</view>
+    <view wx:if="{{historyList.length === 0}}" class="empty-state">
+      <view class="empty-text">暂无视频检测记录</view>
+    </view>
+    <view
+      class="history-item"
+      wx:for="{{historyList}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onHistoryTap"
+    >
+      <view class="history-thumb">
+        <view class="thumb-play">▶</view>
+        <view class="thumb-duration">{{item.duration}}</view>
+      </view>
+      <view class="history-info">
+        <view class="history-title">{{item.summary}}</view>
+        <view class="history-time">{{item.detectTime}}</view>
+        <view class="history-meta">
+          发现{{item.diseaseCount}}种病害 · 落果{{item.fallCount}}个
+        </view>
+      </view>
+      <view class="history-arrow">›</view>
+    </view>
+  </view>
+</view>
+</scroll-view>

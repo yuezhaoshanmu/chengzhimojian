@@ -1,0 +1,104 @@
+{
+  "fruit_blackspot": {
+    "zh": "腐坏 / 黑斑腐坏",
+    "type": "fruit",
+    "risk_level": "high",
+    "advice": "建议剔除病果，避免进入鲜果分级流程。"
+  },
+  "fruit_greening": {
+    "zh": "黄龙病果",
+    "type": "fruit",
+    "risk_level": "high",
+    "advice": "建议结合叶片症状复核，必要时隔离病树并联系技术员。"
+  },
+  "fruit_canker": {
+    "zh": "溃疡病果",
+    "type": "fruit",
+    "risk_level": "high",
+    "advice": "建议进行病果剔除和果园病害排查。"
+  },
+  "fruit_unripe": {
+    "zh": "未成熟果",
+    "type": "fruit",
+    "risk_level": "medium",
+    "advice": "建议延后采摘或分拣至未成熟批次。"
+  },
+  "fruit_fresh": {
+    "zh": "新鲜正常果",
+    "type": "fruit",
+    "risk_level": "low",
+    "advice": "当前果实外观正常，可进入正常分级流程。"
+  },
+  "leaf_Healthy": {
+    "zh": "健康叶片",
+    "type": "leaf",
+    "risk_level": "low",
+    "advice": "当前叶片外观正常，建议继续常规巡检。"
+  },
+  "leaf_HLB": {
+    "zh": "黄龙病叶片",
+    "type": "leaf",
+    "risk_level": "high",
+    "advice": "建议立即复核植株，必要时隔离病株并上报技术员。"
+  },
+  "leaf_Greasy_spot": {
+    "zh": "脂点黄斑病",
+    "type": "leaf",
+    "risk_level": "medium",
+    "advice": "建议关注叶面斑点扩散情况，结合药剂防治方案处理。"
+  },
+  "leaf_Citrus_leafminer": {
+    "zh": "柑橘潜叶蛾",
+    "type": "leaf",
+    "risk_level": "medium",
+    "advice": "叶片出现银白色虫道和卷曲畸形，建议进行虫害防治。"
+  },
+  "leaf_Texas_mite": {
+    "zh": "德克萨斯柑橘螨 / 侧多食跗线螨",
+    "type": "leaf",
+    "risk_level": "medium",
+    "advice": "螨虫吸食汁液会导致叶片变硬、扭曲、褪绿发白，建议检查叶背并及时防治。"
+  },
+  "leaf_Red_scale": {
+    "zh": "红圆蚧 / 红介壳虫",
+    "type": "leaf",
+    "risk_level": "medium",
+    "advice": "建议检查叶片和枝干上的红褐色圆形蚧壳，及时处理虫害。"
+  },
+  "leaf_Red_scale_sequelae": {
+    "zh": "红圆蚧后遗症叶片",
+    "type": "leaf",
+    "risk_level": "medium",
+    "advice": "该类多为虫害后遗留黄斑或枯斑，建议结合是否仍有活虫进一步判断。"
+  },
+  "leaf_Fe": {
+    "zh": "缺铁",
+    "type": "leaf",
+    "risk_level": "medium",
+    "advice": "建议结合土壤 pH 和新叶黄化情况，进行缺铁矫正。"
+  },
+  "leaf_Mg": {
+    "zh": "缺镁",
+    "type": "leaf",
+    "risk_level": "medium",
+    "advice": "建议关注老叶黄化和叶脉间失绿症状，适当补镁。"
+  },
+  "leaf_Mn": {
+    "zh": "缺锰",
+    "type": "leaf",
+    "risk_level": "medium",
+    "advice": "建议结合叶片斑驳失绿情况进行营养诊断。"
+  },
+  "leaf_N": {
+    "zh": "缺氮",
+    "type": "leaf",
+    "risk_level": "medium",
+    "advice": "建议结合整株长势和叶色偏淡情况，进行氮素补充。"
+  },
+  "leaf_Zn": {
+    "zh": "缺锌",
+    "type": "leaf",
+    "risk_level": "medium",
+    "advice": "建议关注小叶、簇生和斑驳黄化症状，适当补锌。"
+  }
+}

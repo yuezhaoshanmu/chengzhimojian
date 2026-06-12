@@ -1,0 +1,107 @@
+<!-- pages/farmer/device-repair/index.wxml - 大字版设备报修 -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="repair-page">
+  <custom-navbar title="设备报修" />
+  <!-- 一键报修大按钮 -->
+  <view class="repair-hero-btn" bindtap="showPicker" hover-class="repair-hero-btn-hover">
+    <text class="repair-hero-icon">🔧</text>
+    <text class="repair-hero-text">一键报修</text>
+  </view>
+
+  <!-- 报修表单 -->
+  <view class="card form-card">
+    <view class="card-title">提交报修工单</view>
+
+    <!-- 选择设备 -->
+    <view class="form-item">
+      <view class="form-label">选择设备</view>
+      <view class="device-picker" bindtap="showPicker">
+        <text class="{{selectedDeviceName ? 'picker-value' : 'picker-placeholder'}}">
+          {{selectedDeviceName || '请选择需要报修的设备'}}
+        </text>
+        <text class="picker-arrow">›</text>
+      </view>
+    </view>
+
+    <!-- 故障描述 -->
+    <view class="form-item">
+      <view class="form-label">故障描述</view>
+      <textarea
+        class="fault-input"
+        placeholder="请详细描述设备故障情况..."
+        value="{{faultDesc}}"
+        bindinput="onFaultInput"
+        maxlength="200"
+      />
+      <view class="char-count">{{faultDesc.length}}/200</view>
+    </view>
+
+    <!-- 上传照片 -->
+    <view class="form-item">
+      <view class="form-label">上传照片（可选）</view>
+      <view class="photo-grid">
+        <view class="photo-item" wx:for="{{photos}}" wx:key="*this">
+          <image class="photo-img" src="{{item}}" mode="aspectFill" />
+          <view class="photo-remove" data-index="{{index}}" bindtap="removePhoto">✕</view>
+        </view>
+        <view class="photo-add" wx:if="{{photos.length < maxPhotos}}" bindtap="choosePhoto">
+          <text class="add-icon">+</text>
+          <text class="add-text">添加</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 提交按钮 -->
+    <view class="btn-submit" bindtap="submitRepair">提交报修工单</view>
+  </view>
+
+  <!-- 我的报修记录 - 大卡片 -->
+  <view class="card">
+    <view class="card-title">我的报修记录</view>
+    <view wx:if="{{repairRecords.length === 0}}" class="empty-state">
+      <view class="empty-text">暂无报修记录</view>
+    </view>
+    <view
+      class="repair-item"
+      wx:for="{{repairRecords}}"
+      wx:key="id"
+    >
+      <view class="repair-top">
+        <text class="repair-device">{{item.deviceName}}</text>
+        <view class="repair-status tag-{{item.statusType}}">{{item.status}}</view>
+      </view>
+      <view class="repair-fault">{{item.fault}}</view>
+      <view class="repair-bottom">
+        <text class="repair-date">{{item.date}}</text>
+        <text class="repair-handler">{{item.handler}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 设备选择弹窗 -->
+  <view class="modal-mask" wx:if="{{showDevicePicker}}" bindtap="hidePicker">
+    <view class="modal-content" catchtap="preventBubble">
+      <view class="modal-header">
+        <text class="modal-title">选择报修设备</text>
+        <text class="modal-close" bindtap="hidePicker">✕</text>
+      </view>
+      <view class="device-list">
+        <view
+          class="device-option {{selectedDevice === item.id ? 'device-selected' : ''}}"
+          wx:for="{{devices}}"
+          wx:key="id"
+          data-index="{{index}}"
+          bindtap="onDeviceSelect"
+        >
+          <view class="device-icon">{{item.type === 'sensor' ? '📡' : item.type === 'camera' ? '📷' : item.type === 'valve' ? '🔧' : '🌤️'}}</view>
+          <view class="device-info">
+            <text class="device-name">{{item.name}}</text>
+            <text class="device-id">{{item.id}}</text>
+          </view>
+          <view class="device-check" wx:if="{{selectedDevice === item.id}}">✓</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+</scroll-view>

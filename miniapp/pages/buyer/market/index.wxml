@@ -1,0 +1,96 @@
+<!-- pages/buyer/market/index.wxml — 货源市场（拼多多风格两列网格） -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+  <custom-navbar title="货源市场" />
+
+  <!-- 搜索栏 -->
+  <view class="search-bar">
+    <view class="search-input-wrap">
+      <view class="search-icon-wrap">
+        <view class="search-icon"></view>
+      </view>
+      <input class="search-input" placeholder="搜索产区、品种、农户..." placeholder-class="search-placeholder" value="{{keyword}}" bindinput="onInput" bindconfirm="onSearch" confirm-type="search" />
+    </view>
+  </view>
+
+  <!-- 标签筛选栏 -->
+  <scroll-view scroll-x class="filter-scroll" enhanced show-scrollbar="{{false}}">
+    <view class="filter-row">
+      <view class="filter-tab {{activeTab === 'recommend' ? 'filter-tab-active' : ''}}" bindtap="onTabTap" data-tab="recommend">
+        <text class="filter-tab-text">推荐</text>
+        <view class="filter-tab-line" wx:if="{{activeTab === 'recommend'}}"></view>
+      </view>
+      <view class="filter-tab {{filterOrigin ? 'filter-tab-active' : ''}}" bindtap="onFilterTap" data-type="origin">
+        <text class="filter-tab-text">{{filterOriginLabel}}</text>
+        <view class="filter-tab-arrow"></view>
+      </view>
+      <view class="filter-tab {{filterQuality ? 'filter-tab-active' : ''}}" bindtap="onFilterTap" data-type="quality">
+        <text class="filter-tab-text">{{filterQualityLabel}}</text>
+        <view class="filter-tab-arrow"></view>
+      </view>
+      <view class="filter-tab {{filterPrice ? 'filter-tab-active' : ''}}" bindtap="onFilterTap" data-type="price">
+        <text class="filter-tab-text">{{filterPriceLabel}}</text>
+        <view class="filter-tab-arrow"></view>
+      </view>
+      <view class="filter-tab-reset" bindtap="onResetFilter">
+        <text class="filter-reset-text">重置</text>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 筛选下拉面板 -->
+  <view class="filter-panel" wx:if="{{showFilterPanel}}">
+    <view class="filter-panel-mask" bindtap="onCloseFilter"></view>
+    <view class="filter-panel-content">
+      <view class="fp-option {{filterSelection === item.value ? 'fp-option-active' : ''}}"
+        wx:for="{{filterOptions}}" wx:key="value"
+        data-value="{{item.value}}" bindtap="onFilterSelect">
+        {{item.label}}
+      </view>
+    </view>
+  </view>
+
+  <!-- 两列网格商品流 -->
+  <view class="goods-scroll" bindscrolltolower="onLoadMore">
+    <view class="goods-grid" wx:if="{{sources.length > 0}}">
+      <view class="goods-card" wx:for="{{sources}}" wx:key="id" data-id="{{item.id}}" bindtap="onSourceTap">
+        <!-- 商品主图 -->
+        <view class="gc-img-wrap">
+          <image class="gc-img" src="{{item.image}}" mode="aspectFill" lazy-load />
+          <!-- 品质标签 -->
+          <view class="gc-grade {{item.gradeClass}}">{{item.grade}}</view>
+        </view>
+        <!-- 商品信息 -->
+        <view class="gc-info">
+          <view class="gc-title-row">
+            <text class="gc-origin">{{item.origin}}</text>
+          </view>
+          <view class="gc-desc">{{item.variety}}</view>
+          <view class="gc-seller">
+            <text>{{item.farmer}}</text>
+            <text class="gc-seller-dot">·</text>
+            <text>剩余{{item.quantity}}斤</text>
+          </view>
+          <view class="gc-bottom">
+            <view class="gc-price-wrap">
+              <text class="gc-price">¥{{item.price}}</text>
+              <text class="gc-unit">/斤</text>
+            </view>
+            <view class="gc-btn" catchtap="onQuickOrder" data-id="{{item.id}}">立即采购</view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{sources.length === 0}}">
+      <view class="empty-icon-wrap">
+        <view class="empty-icon-inner">📦</view>
+      </view>
+      <view class="empty-text">暂无匹配货源</view>
+      <view class="empty-action" bindtap="onResetFilter">清除筛选条件</view>
+    </view>
+  </view>
+</view>
+</scroll-view>
+<custom-tabbar />

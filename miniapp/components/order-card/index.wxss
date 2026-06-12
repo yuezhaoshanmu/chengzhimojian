@@ -1,0 +1,74 @@
+/* components/order-card/index.wxss - 商务蓝#1A73E8+活力橙#FF6D00 */
+.order-card {
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+}
+
+.order-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 16rpx;
+  border-bottom: 1rpx solid #F0F2F5;
+}
+
+.order-no {
+  font-size: 26rpx;
+  color: #909399;
+}
+
+.order-body {
+  padding: 16rpx 0;
+  display: flex;
+  gap: 16rpx;
+  align-items: center;
+}
+
+.order-img {
+  width: 100rpx;
+  height: 100rpx;
+  border-radius: 8rpx;
+  flex-shrink: 0;
+}
+
+.order-details {
+  flex: 1;
+  min-width: 0;
+}
+
+.order-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8rpx 0;
+}
+
+.order-label {
+  font-size: 26rpx;
+  color: #909399;
+}
+
+.order-value {
+  font-size: 26rpx;
+  color: #303133;
+}
+
+.order-price {
+  font-size: 30rpx;
+  color: #FF6D00;
+  font-weight: 700;
+}
+
+.order-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 16rpx;
+  padding-top: 16rpx;
+  border-top: 1rpx solid #F0F2F5;
+}
+
+.btn-sm {
+  padding: 10rpx 28rpx;
+  font-size: 24rpx;
+  border-radius: 8rpx;
+}

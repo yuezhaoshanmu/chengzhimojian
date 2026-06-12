@@ -1,0 +1,10 @@
+{
+  "navigationBarTitleText": "技术运维",
+  "navigationBarBackgroundColor": "#0B1929",
+  "backgroundColor": "#0B1929",
+  "disableScroll": true,
+  "usingComponents": {
+    "custom-tabbar": "/components/custom-tabbar/index",
+    "custom-navbar": "/components/custom-navbar/index"
+  }
+}

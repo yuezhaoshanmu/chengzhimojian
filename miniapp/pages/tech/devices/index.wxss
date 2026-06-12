@@ -1,0 +1,359 @@
+/* pages/tech/devices/index.wxss - 设备总监控（深蓝科技风） */
+
+/* 强制覆盖 app.wxss 的白色背景和 padding */
+page {
+  background-color: #0B1929 !important;
+  padding-top: 0 !important;
+}
+
+.tech-page {
+  background-color: #0B1929;
+  padding-top: 10rpx;
+  padding-bottom: 160rpx;
+}
+
+/* 统计卡片 1x4 网格 */
+.stats-grid {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+  margin-top: 100px;
+}
+
+.stat-card {
+  flex: 1;
+  min-width: 0;
+  background: var(--tech-card);
+  border: 1rpx solid var(--tech-border);
+  border-radius: 12rpx;
+  padding: 20rpx 12rpx;
+  text-align: center;
+}
+
+.stat-num {
+  font-size: 40rpx;
+  font-weight: 700;
+  font-family: 'Roboto Mono', -apple-system, sans-serif;
+  line-height: 1.2;
+}
+
+.stat-num-primary { color: var(--tech-primary); }
+.stat-num-success { color: var(--tech-success); }
+.stat-num-warning { color: var(--tech-warning); }
+.stat-num-danger { color: var(--tech-danger); }
+
+.stat-label {
+  font-size: 20rpx;
+  color: var(--tech-text-dim);
+  margin-top: 8rpx;
+  letter-spacing: 1rpx;
+}
+
+/* 筛选栏 */
+.filter-bar {
+  display: flex;
+  gap: 12rpx;
+  margin-bottom: 24rpx;
+}
+
+.filter-picker {
+  flex: 1;
+}
+
+.filter-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+  background: var(--tech-card);
+  border: 1rpx solid var(--tech-border);
+  border-radius: 32rpx;
+  padding: 14rpx 20rpx;
+  font-size: 24rpx;
+  color: var(--tech-text-dim);
+}
+
+.filter-arrow {
+  font-size: 20rpx;
+  color: var(--tech-primary);
+}
+
+/* 告警横幅 */
+.alert-banner {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 82, 82, 0.08);
+  border: 1rpx solid rgba(255, 82, 82, 0.25);
+  border-radius: 12rpx;
+  padding: 16rpx 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.alert-dot-wrap {
+  width: 36rpx;
+  height: 36rpx;
+  border-radius: 50%;
+  background: rgba(255, 82, 82, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 16rpx;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.alert-dot-pulse {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  border-radius: 50%;
+  border: 2rpx solid var(--tech-danger);
+  animation: tech-pulse 2s infinite;
+}
+
+.alert-dot-inner {
+  width: 12rpx;
+  height: 12rpx;
+  border-radius: 50%;
+  background: var(--tech-danger);
+}
+
+.alert-swiper {
+  flex: 1;
+  height: 40rpx;
+}
+
+.alert-text {
+  font-size: 24rpx;
+  color: var(--tech-danger);
+  line-height: 40rpx;
+}
+
+.alert-action {
+  font-size: 24rpx;
+  color: var(--tech-primary);
+  font-weight: 500;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+/* 设备列表 */
+.device-list {
+  /* no extra spacing needed, tech-card handles it */
+}
+
+.device-item {
+  padding: 24rpx 32rpx;
+}
+
+.device-item-fault {
+  border-color: rgba(255, 82, 82, 0.35);
+}
+
+.device-item:active {
+  border-color: var(--tech-primary);
+}
+
+.device-row {
+  display: flex;
+  align-items: center;
+}
+
+.device-icon {
+  width: 72rpx;
+  height: 72rpx;
+  border-radius: 14rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 20rpx;
+  flex-shrink: 0;
+  border: 1rpx solid var(--tech-border);
+  background: rgba(0, 180, 216, 0.06);
+  font-size: 32rpx;
+}
+
+.device-icon-sensor {
+  background: rgba(0, 180, 216, 0.08);
+  border-color: rgba(0, 180, 216, 0.2);
+}
+
+.device-icon-camera {
+  background: rgba(0, 230, 118, 0.08);
+  border-color: rgba(0, 230, 118, 0.2);
+}
+
+.device-icon-weather {
+  background: rgba(255, 183, 77, 0.08);
+  border-color: rgba(255, 183, 77, 0.2);
+}
+
+.device-icon-gateway {
+  background: rgba(255, 82, 82, 0.08);
+  border-color: rgba(255, 82, 82, 0.2);
+}
+
+.device-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.device-name-line {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 6rpx;
+}
+
+.device-name {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: var(--tech-text);
+}
+
+.device-model {
+  font-size: 22rpx;
+  color: var(--tech-text-dim);
+}
+
+.device-status-text {
+  font-size: 24rpx;
+  font-weight: 600;
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.status-online { color: var(--tech-success); }
+.status-offline { color: var(--tech-warning); }
+.status-fault { color: var(--tech-danger); }
+
+/* 弹窗详情 */
+.detail-status-bar {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 24rpx;
+  background: rgba(0, 180, 216, 0.06);
+  border: 1rpx solid var(--tech-border);
+  border-radius: 10rpx;
+  margin-bottom: 24rpx;
+  gap: 12rpx;
+}
+
+.detail-status-bar .tech-dot {
+  width: 20rpx;
+  height: 20rpx;
+}
+
+.detail-status-text {
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.status-text-online { color: var(--tech-success); }
+.status-text-offline { color: var(--tech-warning); }
+.status-text-fault { color: var(--tech-danger); }
+
+.detail-section {
+  margin-bottom: 24rpx;
+}
+
+.detail-section-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--tech-primary);
+  margin-bottom: 16rpx;
+  padding-bottom: 8rpx;
+  border-bottom: 1rpx solid var(--tech-border);
+}
+
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 14rpx 0;
+  border-bottom: 1rpx solid rgba(30, 58, 95, 0.4);
+  overflow: hidden;
+}
+
+.detail-row:last-child {
+  border-bottom: none;
+}
+
+.detail-label {
+  font-size: 26rpx;
+  color: var(--tech-text-dim);
+  flex-shrink: 0;
+  max-width: 35%;
+}
+
+.detail-value {
+  font-size: 26rpx;
+  color: var(--tech-text);
+  font-weight: 500;
+  text-align: right;
+  flex: 1;
+  min-width: 0;
+  margin-left: 16rpx;
+  word-break: break-all;
+  overflow-wrap: break-word;
+}
+
+.detail-sn {
+  font-family: 'Roboto Mono', monospace;
+  color: var(--tech-primary);
+  font-size: 22rpx;
+  word-break: break-all;
+}
+
+.detail-param-value {
+  color: var(--tech-success);
+  font-family: 'Roboto Mono', monospace;
+}
+
+/* 弹窗按钮 */
+.tech-modal-footer {
+  display: flex;
+  gap: 16rpx;
+  padding: 20rpx 24rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  min-width: 0;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  font-weight: 600;
+  box-sizing: border-box;
+}
+
+/* 弹窗内容区域限制宽度，防止溢出 */
+.tech-modal-content {
+  max-width: 650rpx;
+  width: 85vw;
+  box-sizing: border-box;
+}
+
+.tech-modal-body {
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--tech-primary), #0099CC);
+  color: #FFFFFF;
+  box-shadow: var(--tech-glow-blue);
+}
+
+.btn-primary:active { opacity: 0.85; }
+
+.btn-warning {
+  background: linear-gradient(135deg, var(--tech-primary), #0099CC);
+  color: #FFFFFF;
+  box-shadow: var(--tech-glow-blue);
+}
+
+.btn-warning:active { opacity: 0.85; }

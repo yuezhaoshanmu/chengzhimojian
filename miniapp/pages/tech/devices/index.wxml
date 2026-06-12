@@ -1,0 +1,141 @@
+<!-- pages/tech/devices/index.wxml - 设备总监控（深蓝科技风） -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="tech-page" style="background-color: #0B1929; min-height: 100vh;">
+  <custom-navbar title="设备管理" bgColor="#0B1929" textColor="#ffffff" showBack="{{false}}" />
+  <!-- 顶部统计卡片 2x2 -->
+  <view class="stats-grid">
+    <view class="stat-card" bindtap="onFilterStatus" data-status="all">
+      <view class="stat-num stat-num-primary">{{stats.total}}</view>
+      <view class="stat-label">设备总数</view>
+    </view>
+    <view class="stat-card" bindtap="onFilterStatus" data-status="online">
+      <view class="stat-num stat-num-success">{{stats.online}}</view>
+      <view class="stat-label">在线运行</view>
+    </view>
+    <view class="stat-card" bindtap="onFilterStatus" data-status="offline">
+      <view class="stat-num stat-num-warning">{{stats.offline}}</view>
+      <view class="stat-label">离线设备</view>
+    </view>
+    <view class="stat-card" bindtap="onFilterStatus" data-status="fault">
+      <view class="stat-num stat-num-danger">{{stats.fault}}</view>
+      <view class="stat-label">故障告警</view>
+    </view>
+  </view>
+
+  <!-- 筛选栏：胶囊按钮 -->
+  <view class="filter-bar">
+    <picker class="filter-picker" range="{{orchardList}}" range-key="name" value="{{orchardIndex}}" bindchange="onOrchardChange">
+      <view class="filter-btn">
+        <text>{{orchardList[orchardIndex].name}}</text>
+        <text class="filter-arrow">▾</text>
+      </view>
+    </picker>
+    <picker class="filter-picker" range="{{areaList}}" range-key="name" value="{{areaIndex}}" bindchange="onAreaChange">
+      <view class="filter-btn">
+        <text>{{areaList[areaIndex].name}}</text>
+        <text class="filter-arrow">▾</text>
+      </view>
+    </picker>
+    <picker class="filter-picker" range="{{statusList}}" range-key="name" value="{{statusIndex}}" bindchange="onStatusChange">
+      <view class="filter-btn">
+        <text>{{statusList[statusIndex].name}}</text>
+        <text class="filter-arrow">▾</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 故障告警横幅 -->
+  <view class="alert-banner" wx:if="{{faultAlerts.length > 0}}" bindtap="onAlertBannerTap">
+    <view class="alert-dot-wrap">
+      <view class="alert-dot-pulse"></view>
+      <view class="alert-dot-inner"></view>
+    </view>
+    <swiper class="alert-swiper" vertical autoplay circular interval="3000">
+      <swiper-item wx:for="{{faultAlerts}}" wx:key="id">
+        <text class="alert-text">{{item.message}}</text>
+      </swiper-item>
+    </swiper>
+    <text class="alert-action">查看 ›</text>
+  </view>
+
+  <!-- 设备列表 -->
+  <view class="device-list">
+    <view class="device-item tech-card {{item.status === 'fault' ? 'device-item-fault' : ''}}" wx:for="{{devices}}" wx:key="id" bindtap="onDeviceTap" data-id="{{item.id}}">
+      <view class="device-row">
+        <view class="device-icon device-icon-{{item.typeCode}}">
+          <text>{{item.typeIcon}}</text>
+        </view>
+        <view class="device-info">
+          <view class="device-name-line">
+            <text class="device-name">{{item.name}}</text>
+            <view class="tech-dot tech-dot-{{item.status}}"></view>
+          </view>
+          <text class="device-model">{{item.type}} · {{item.location}}</text>
+        </view>
+        <view class="device-status-text status-{{item.status}}">{{item.statusText}}</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{devices.length === 0}}" class="tech-empty">
+    <view class="tech-empty-icon">📡</view>
+    <view class="tech-empty-text">暂无设备数据</view>
+  </view>
+  </view>
+</scroll-view>
+
+<!-- 设备详情弹窗 -->
+<view class="tech-modal-mask" wx:if="{{showDetail}}" bindtap="onCloseDetail">
+  <view class="tech-modal-content" catchtap="">
+    <view class="tech-modal-header">
+      <text class="tech-modal-title">设备详情</text>
+      <text class="tech-modal-close" bindtap="onCloseDetail">✕</text>
+    </view>
+    <scroll-view class="tech-modal-body" scroll-y wx:if="{{currentDevice}}">
+      <view class="detail-status-bar">
+        <view class="tech-dot tech-dot-{{currentDevice.status}}"></view>
+        <text class="detail-status-text status-text-{{currentDevice.status}}">{{currentDevice.statusText}}</text>
+      </view>
+      <view class="detail-section">
+        <view class="detail-row">
+          <text class="detail-label">设备名称</text>
+          <text class="detail-value">{{currentDevice.name}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">设备类型</text>
+          <text class="detail-value">{{currentDevice.type}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">设备编号</text>
+          <text class="detail-value detail-sn">{{currentDevice.sn}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">安装位置</text>
+          <text class="detail-value">{{currentDevice.location}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">最后在线</text>
+          <text class="detail-value">{{currentDevice.lastOnline}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">固件版本</text>
+          <text class="detail-value">{{currentDevice.firmware}}</text>
+        </view>
+      </view>
+      <view class="detail-section" wx:if="{{currentDevice.params && currentDevice.params.length > 0}}">
+        <view class="detail-section-title">实时参数</view>
+        <view class="detail-row" wx:for="{{currentDevice.params}}" wx:for-item="param" wx:key="key">
+          <text class="detail-label">{{param.key}}</text>
+          <text class="detail-value detail-param-value">{{param.value}}</text>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="tech-modal-footer">
+      <view class="modal-btn btn-warning" bindtap="onCreateOrder">报修工单</view>
+      <view class="modal-btn btn-primary" bindtap="onRestartDevice">远程重启</view>
+    </view>
+  </view>
+</view>
+
+<!-- 自定义TabBar -->
+<custom-tabbar />

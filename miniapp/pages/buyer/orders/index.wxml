@@ -1,0 +1,67 @@
+<!-- pages/buyer/orders/index.wxml — 订单管理 -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+  <custom-navbar title="我的订单" />
+  <!-- 顶部Tab切换 -->
+  <view class="tab-header">
+    <view class="tab-item {{subTab === item.key ? 'tab-active' : ''}}"
+      wx:for="{{statusTabs}}" wx:key="key"
+      bindtap="onSubTab" data-tab="{{item.key}}">
+      <text class="tab-text">{{item.label}}</text>
+      <view class="tab-badge" wx:if="{{item.count > 0}}">{{item.count}}</view>
+      <view class="tab-indicator" wx:if="{{subTab === item.key}}"></view>
+    </view>
+  </view>
+
+  <!-- 订单列表 -->
+  <view class="order-list" wx:if="{{filteredOrders.length > 0}}">
+    <view class="order-card" wx:for="{{filteredOrders}}" wx:key="id">
+      <!-- 订单头部 -->
+      <view class="oc-header">
+        <view class="oc-no">订单号: {{item.orderNo}}</view>
+        <view class="oc-status {{item.statusClass}}">{{item.statusLabel}}</view>
+      </view>
+      <!-- 订单内容 -->
+      <view class="oc-body">
+        <image class="oc-img" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" />
+        <view class="oc-img img-placeholder" wx:else>🍊</view>
+        <view class="oc-info">
+          <view class="oc-product">{{item.product}}</view>
+          <view class="oc-detail-row">
+            <text class="oc-detail">{{item.origin}} · {{item.variety}}</text>
+          </view>
+          <view class="oc-detail-row">
+            <text class="oc-detail">{{item.quantity}}斤</text>
+            <text class="oc-detail-dot">·</text>
+            <text class="oc-detail">¥{{item.price}}/斤</text>
+          </view>
+        </view>
+        <view class="oc-amount-wrap">
+          <text class="oc-amount-label">总价</text>
+          <text class="oc-amount">¥{{item.total}}</text>
+        </view>
+      </view>
+      <!-- 订单底部 -->
+      <view class="oc-footer">
+        <view class="oc-time">{{item.time}}</view>
+        <view class="oc-actions">
+          <view class="oc-btn oc-btn-outline" wx:if="{{item.status === 'pending_pay'}}" catchtap="onCancelOrder" data-id="{{item.id}}">取消</view>
+          <view class="oc-btn oc-btn-primary" wx:if="{{item.status === 'pending_pay'}}" catchtap="onPay" data-id="{{item.id}}">去付款</view>
+          <view class="oc-btn oc-btn-primary" wx:if="{{item.status === 'pending_ship'}}" catchtap="onRemindShip" data-id="{{item.id}}">提醒发货</view>
+          <view class="oc-btn oc-btn-primary" wx:if="{{item.status === 'pending_receive'}}" catchtap="onConfirmReceive" data-id="{{item.id}}">确认收货</view>
+          <view class="oc-btn oc-btn-outline" wx:if="{{item.status === 'completed'}}" catchtap="onReorder" data-id="{{item.id}}">再次采购</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:else>
+    <view class="empty-icon-wrap">
+      <view class="empty-icon-inner">📋</view>
+    </view>
+    <view class="empty-text">暂无订单</view>
+  </view>
+</view>
+<custom-tabbar />
+</scroll-view>

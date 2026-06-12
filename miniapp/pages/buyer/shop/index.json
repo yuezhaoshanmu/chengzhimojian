@@ -1,0 +1,7 @@
+{
+    "disableScroll": true,
+    "navigationBarTitleText": "店铺管理",
+    "usingComponents": {
+        "custom-navbar": "/components/custom-navbar/index"
+    }
+}

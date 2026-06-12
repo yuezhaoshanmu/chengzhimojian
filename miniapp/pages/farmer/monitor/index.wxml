@@ -1,0 +1,95 @@
+<!-- pages/farmer/monitor/index.wxml - 大字版实时监控 -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+  <custom-navbar title="实时监控" />
+  <!-- 大字标题 -->
+  <view class="page-title">我的监控</view>
+
+  <!-- 摄像头列表 - 大卡片 -->
+  <view class="camera-list">
+    <view
+      class="camera-card card {{selectedCameraId === item.id ? 'camera-active' : ''}}"
+      wx:for="{{cameras}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onSelectCamera"
+    >
+      <view class="camera-card-top">
+        <view class="camera-dot {{item.online ? 'dot-online' : 'dot-offline'}}"></view>
+        <text class="camera-name">{{item.name}}</text>
+        <text class="camera-status-text {{item.online ? 'text-online' : 'text-offline'}}">
+          {{item.online ? '在线' : '离线'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 摄像头画面预览区 -->
+  <view class="card preview-card">
+    <view class="preview-header">
+      <text class="preview-title">{{currentCamera.name || '请选择摄像头'}}</text>
+      <view class="preview-status {{currentCamera.online ? 'status-online' : 'status-offline'}}" wx:if="{{currentCamera}}">
+        {{currentCamera.online ? '实时在线' : '已离线'}}
+      </view>
+    </view>
+    <view class="preview-area" wx:if="{{currentCamera}}">
+      <!-- 离线提示 -->
+      <view class="offline-mask" wx:if="{{!currentCamera.online}}">
+        <view class="offline-icon">⚠️</view>
+        <view class="offline-text">摄像头已离线</view>
+        <view class="offline-hint">请联系管理员检修</view>
+      </view>
+      <!-- 在线预览 -->
+      <view class="online-preview" wx:else>
+        <image
+          class="preview-image"
+          src="{{previewUrl}}"
+          mode="aspectFill"
+          binderror="onPreviewError"
+        />
+        <view class="live-badge">
+          <view class="live-dot"></view>
+          <text>LIVE</text>
+        </view>
+      </view>
+    </view>
+    <view class="preview-empty" wx:else>
+      <view class="empty-icon-text">📹</view>
+      <view class="empty-text">请选择摄像头查看</view>
+    </view>
+
+    <!-- 抓拍按钮 - 大按钮 -->
+    <view class="capture-bar" wx:if="{{currentCamera && currentCamera.online}}">
+      <view class="btn-capture" bindtap="onCapture">
+        <text class="capture-icon">📸</text>
+        <text class="capture-text">手动抓拍</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史录像列表 -->
+  <view class="card">
+    <view class="card-title">云端录像</view>
+    <view wx:if="{{recordings.length === 0}}" class="empty-state">
+      <view class="empty-text">暂无录像记录</view>
+    </view>
+    <view
+      class="recording-item"
+      wx:for="{{recordings}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onPlayRecording"
+    >
+      <view class="recording-thumb">
+        <image src="{{item.thumbUrl || '/static/img/video-placeholder.png'}}" mode="aspectFill" />
+        <view class="recording-duration">{{item.duration}}</view>
+      </view>
+      <view class="recording-info">
+        <view class="recording-name">{{item.cameraName}}</view>
+        <view class="recording-time">{{item.recordTime}}</view>
+      </view>
+      <view class="recording-play">▶</view>
+    </view>
+  </view>
+</view>
+</scroll-view>

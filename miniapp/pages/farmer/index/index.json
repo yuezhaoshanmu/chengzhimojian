@@ -1,0 +1,9 @@
+{
+    "navigationBarTitleText": "橙智眸鉴",
+    "navigationBarBackgroundColor": "#FF7A00",
+    "navigationBarTextStyle": "white",
+    "disableScroll": true,
+    "usingComponents": {
+        "custom-tabbar": "/components/custom-tabbar/index"
+    }
+}

@@ -1,0 +1,38 @@
+<!-- 采购货源·商家端 -->
+<view class="container">
+  <custom-navbar title="商品管理" />
+  <view class="filter-row">
+    <view class="filter-chip {{f.grade?'chip-active':''}}" bindtap="onFilter" data-key="grade">品级</view>
+    <view class="filter-chip {{f.batch?'chip-active':''}}" bindtap="onFilter" data-key="batch">整车起批</view>
+    <view class="filter-chip {{f.retail?'chip-active':''}}" bindtap="onFilter" data-key="retail">零散拿货</view>
+  </view>
+  <view class="search-row">
+    <input class="search-input" placeholder="搜索品种、产地..." value="{{keyword}}" bindinput="onKeywordInput" bindconfirm="onSearch" />
+    <view class="search-btn" bindtap="onSearch">搜索</view>
+  </view>
+  <view wx:if="{{sources.length > 0}}">
+    <view class="product-card" wx:for="{{sources}}" wx:key="id">
+      <view class="pc-img-wrap">
+        <image class="pc-img" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" binderror="onImgError" data-idx="{{index}}" />
+        <view class="pc-img img-placeholder" wx:else><text>橙</text></view>
+      </view>
+      <view class="pc-content">
+        <view class="pc-header">
+          <view class="pc-name">{{item.name}}</view>
+          <view class="tag tag-green">{{item.grade}}</view>
+        </view>
+        <view class="pc-body">
+          <view class="pc-detail">供应商: {{item.supplier}}</view>
+          <view class="pc-detail">库存: {{item.stock}}斤 · ¥{{item.price}}/斤(批发)</view>
+          <view class="pc-detail">品质报告: {{item.qualityReport}}</view>
+        </view>
+        <view class="pc-footer">
+          <view class="pc-location">{{item.location}}</view>
+          <view class="pc-btn" catchtap="onBatchOrder" data-id="{{item.id}}">批量订货</view>
+        </view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty-state"><view class="empty-text">暂无货源</view></view>
+</view>
+<custom-tabbar />

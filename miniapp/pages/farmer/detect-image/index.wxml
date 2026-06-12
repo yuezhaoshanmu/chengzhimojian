@@ -1,0 +1,125 @@
+<!-- pages/farmer/detect-image/index.wxml -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+  <custom-navbar title="图片检测" />
+  <!-- 果园选择 -->
+  <view class="card action-card" wx:if="{{orchards.length > 0}}">
+    <view class="orchard-row">
+      <text class="orchard-label">关联果园</text>
+      <picker mode="selector" range="{{orchards}}" range-key="name" value="{{orchardIndex}}" bindchange="onOrchardChange">
+        <view class="orchard-picker">
+          <text>{{orchards[orchardIndex].name}}</text>
+          <text class="picker-arrow">▼</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 顶部操作按钮 -->
+  <view class="card action-card">
+    <view class="action-row">
+      <button class="action-btn btn-camera" bindtap="onTakePhoto">
+        <view class="action-icon">📷</view>
+        <view class="action-text">拍照上传</view>
+      </button>
+      <button class="action-btn btn-album" bindtap="onChooseFromAlbum">
+        <view class="action-icon">🖼️</view>
+        <view class="action-text">相册选取</view>
+      </button>
+      <button class="action-btn btn-batch" bindtap="onBatchChoose">
+        <view class="action-icon">📑</view>
+        <view class="action-text">批量选取</view>
+      </button>
+    </view>
+  </view>
+
+  <!-- 图片预览区 -->
+  <view class="card" wx:if="{{imageList.length > 0}}">
+    <view class="card-title">已选图片 ({{imageList.length}}/9)</view>
+    <view class="image-grid">
+      <view class="image-item" wx:for="{{imageList}}" wx:key="index">
+        <image src="{{item}}" mode="aspectFill" class="preview-img" data-index="{{index}}" bindtap="onPreviewImage" />
+        <view class="image-remove" data-index="{{index}}" bindtap="onRemoveImage">✕</view>
+      </view>
+      <view class="image-add" wx:if="{{imageList.length < 9}}" bindtap="onChooseFromAlbum">
+        <view class="add-icon">+</view>
+        <view class="add-text">添加</view>
+      </view>
+    </view>
+
+    <!-- 提交检测按钮 -->
+    <button class="btn-detect" bindtap="onSubmitDetect" disabled="{{detecting}}">
+      {{detecting ? '检测中...' : '提交AI检测'}}
+    </button>
+  </view>
+
+  <!-- 检测结果展示区 -->
+  <view class="card result-card" wx:if="{{detectResult}}">
+    <view class="card-title">检测结果</view>
+    <!-- 检测原图 -->
+    <view class="result-image-wrap" wx:if="{{detectResult.annotatedImage}}">
+      <image src="{{detectResult.annotatedImage}}" mode="widthFix" class="result-annotated-img" />
+    </view>
+    <!-- 检测详情 -->
+    <view class="result-details" wx:if="{{detectResult.diseases.length > 0}}">
+      <view class="detail-header">
+        <view class="detail-title">病虫害详情</view>
+        <view class="tag tag-danger">检测到{{detectResult.diseases.length}}种病虫害</view>
+      </view>
+      <view class="disease-item" wx:for="{{detectResult.diseases}}" wx:key="name">
+        <view class="disease-name-row">
+          <view class="disease-name">{{item.name}}</view>
+          <view class="disease-prob {{item.probability > 70 ? 'text-danger' : 'text-warning'}}">
+            {{item.probability}}%
+          </view>
+        </view>
+        <view class="disease-bar">
+          <view class="disease-bar-fill" style="width: {{item.probability}}%; background: {{item.probability > 70 ? '#F56C6C' : '#E6A23C'}};"></view>
+        </view>
+      </view>
+    </view>
+    <!-- 无病虫害 -->
+    <view class="result-details" wx:if="{{detectResult.diseases.length === 0}}">
+      <view class="detail-header">
+        <view class="detail-title">检测结果</view>
+        <view class="tag tag-success">未检测到病虫害</view>
+      </view>
+    </view>
+    <!-- 异常标记 -->
+    <view class="deform-section" wx:if="{{detectResult.anomalousCount > 0}}">
+      <view class="deform-title">异常标记</view>
+      <view class="deform-info">检测到 <text class="deform-count">{{detectResult.anomalousCount}}</text> 个异常目标</view>
+    </view>
+  </view>
+
+  <!-- 历史记录 -->
+  <view class="card">
+    <view class="card-title">历史检测记录</view>
+    <view wx:if="{{historyList.length === 0}}" class="empty-state">
+      <view class="empty-text">暂无检测记录</view>
+    </view>
+    <view
+      class="history-item"
+      wx:for="{{historyList}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onHistoryTap"
+    >
+      <view class="history-thumb">
+        <image src="{{item.thumbUrl}}" mode="aspectFill" />
+      </view>
+      <view class="history-info">
+        <view class="history-title">{{item.pestType}}({{item.confidence}}%)</view>
+        <view class="history-time">{{item.detectTime}}</view>
+        <view class="history-tags">
+          <view class="tag {{item.isAnomalous ? 'tag-danger' : 'tag-success'}}">
+            {{item.isAnomalous ? '异常' : '正常'}}
+          </view>
+          <view class="tag tag-info" wx:if="{{item.orchardName}}">{{item.orchardName}}</view>
+        </view>
+      </view>
+      <view class="history-arrow">›</view>
+    </view>
+  </view>
+</view>
+</scroll-view>

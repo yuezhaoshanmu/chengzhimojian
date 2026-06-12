@@ -1,0 +1,18 @@
+/* 个人中心·商家棕主题 */
+.profile-page { min-height: 100vh; background: #F9F5F0; padding-bottom: 160rpx; }
+.user-card { background: linear-gradient(135deg, #915E38, #7A4E2E); padding: 56rpx 36rpx; display: flex; align-items: center; gap: 24rpx; }
+.avatar { width: 120rpx; height: 120rpx; border-radius: 50%; background: rgba(255,255,255,0.2); display: flex; align-items: center; justify-content: center; font-size: 52rpx; color: #fff; border: 4rpx solid rgba(255,255,255,0.35); }
+.user-name { font-size: 38rpx; font-weight: 600; color: #fff; margin-bottom: 6rpx; }
+.user-role { font-size: 24rpx; color: rgba(255,255,255,0.85); background: rgba(255,255,255,0.18); display: inline-block; padding: 4rpx 20rpx; border-radius: 20rpx; }
+
+.menu-section { margin: 24rpx; }
+.menu-group { background: #fff; border-radius: 16rpx; overflow: hidden; box-shadow: 0 4rpx 20rpx rgba(145,94,56,0.06); }
+.mg-title { font-size: 24rpx; color: #888; padding: 14rpx 28rpx 6rpx; background: #F9F5F0; }
+.menu-item { display: flex; justify-content: space-between; align-items: center; padding: 28rpx; border-bottom: 1rpx solid #F3E9E0; }
+.menu-item:last-child { border-bottom: none; }
+.mi-left { display: flex; align-items: center; gap: 14rpx; }
+.mi-icon { font-size: 34rpx; }
+.mi-name { font-size: 30rpx; color: #333; }
+.mi-arrow { font-size: 30rpx; color: #CCC; }
+
+.logout-btn { margin: 40rpx 24rpx; text-align: center; padding: 26rpx; background: rgba(229,57,53,0.06); border-radius: 16rpx; font-size: 32rpx; color: #E53935; font-weight: 500; border: 2rpx solid rgba(229,57,53,0.12); }

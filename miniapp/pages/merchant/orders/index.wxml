@@ -1,0 +1,39 @@
+<!-- 订单管理·商家端 -->
+<view class="container">
+  <custom-navbar title="订单管理" />
+  <view class="tab-row">
+    <view class="tab {{tab==='all'?'tab-active':''}}" bindtap="onTab" data-tab="all">全部</view>
+    <view class="tab {{tab==='pending'?'tab-active':''}}" bindtap="onTab" data-tab="pending">待确认</view>
+    <view class="tab {{tab==='paid'?'tab-active':''}}" bindtap="onTab" data-tab="paid">待发货</view>
+    <view class="tab {{tab==='completed'?'tab-active':''}}" bindtap="onTab" data-tab="completed">已完成</view>
+  </view>
+  <view class="summary-row">
+    <view class="summary-item"><view class="s-val orange">{{orderSummary.total}}</view><view class="s-lbl">总订单</view></view>
+    <view class="summary-item"><view class="s-val blue">{{orderSummary.pending}}</view><view class="s-lbl">待确认</view></view>
+    <view class="summary-item"><view class="s-val green">{{orderSummary.completed}}</view><view class="s-lbl">已完成</view></view>
+  </view>
+  <view wx:if="{{orders.length > 0}}">
+    <view class="order-card card" wx:for="{{orders}}" wx:key="id" wx:if="{{tab==='all' || item.status===tab}}">
+      <view class="oc-top">
+        <image class="oc-img" src="{{item.product_image}}" mode="aspectFill" wx:if="{{item.product_image}}" binderror="onImgError" data-idx="{{index}}" />
+        <view class="oc-img img-placeholder" wx:else><text>橙</text></view>
+        <view class="oc-info">
+          <view class="oc-name">{{item.product_name || '商品'}}</view>
+          <view class="oc-meta">数量: {{item.quantity}} · ¥{{item.total_price}}</view>
+          <view class="oc-time">{{item.created_at}}</view>
+        </view>
+        <view class="oc-status">
+          <view class="tag {{item.status==='pending'?'tag-orange':item.status==='completed'?'tag-green':'tag-blue'}}">{{item.status==='pending'?'待确认':item.status==='paid'?'待发货':item.status==='shipped'?'配送中':item.status==='completed'?'已完成':'已取消'}}</view>
+        </view>
+      </view>
+      <view class="oc-actions" wx:if="{{item.status==='pending'}}">
+        <view class="oc-btn btn-confirm" catchtap="onConfirmOrder" data-id="{{item.id}}">确认订单</view>
+      </view>
+      <view class="oc-actions" wx:if="{{item.status==='paid'}}">
+        <view class="oc-btn btn-ship" catchtap="onShipOrder" data-id="{{item.id}}">发货</view>
+      </view>
+    </view>
+  </view>
+  <view wx:else class="empty-state"><view class="empty-text">暂无订单</view></view>
+</view>
+<custom-tabbar />

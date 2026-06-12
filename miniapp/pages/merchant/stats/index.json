@@ -1,0 +1,7 @@
+{
+    "navigationBarTitleText": "经营数据",
+    "usingComponents": {
+        "custom-tabbar": "/components/custom-tabbar/index",
+        "custom-navbar": "/components/custom-navbar/index"
+    }
+}

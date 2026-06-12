@@ -1,0 +1,148 @@
+<!-- pages/tech/workorders/index.wxml - 工单管理（深蓝科技风） -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="tech-page">
+  <custom-navbar title="工单管理" bgColor="#0B1929" textColor="#ffffff" showBack="{{false}}" />
+  <view class="tech-tab-bar">
+    <view class="tech-tab-item {{activeTab === 'pending' ? 'tech-tab-active' : ''}}" bindtap="onTabChange" data-tab="pending">
+      待处理
+      <view class="tab-badge" wx:if="{{pendingCount > 0}}">{{pendingCount}}</view>
+    </view>
+    <view class="tech-tab-item {{activeTab === 'progress' ? 'tech-tab-active' : ''}}" bindtap="onTabChange" data-tab="progress">
+      进行中
+      <view class="tab-badge tab-badge-blue" wx:if="{{progressCount > 0}}">{{progressCount}}</view>
+    </view>
+    <view class="tech-tab-item {{activeTab === 'done' ? 'tech-tab-active' : ''}}" bindtap="onTabChange" data-tab="done">
+      已完成
+    </view>
+  </view>
+
+  <view class="order-list">
+    <view class="order-card tech-card {{item.status === 'pending' ? 'order-card-pending' : ''}}" wx:for="{{currentOrders}}" wx:key="id" bindtap="onOrderTap" data-id="{{item.id}}">
+      <view class="order-top">
+        <view class="order-left">
+          <text class="order-icon">{{item.faultIcon || '🔧'}}</text>
+          <text class="order-no">{{item.orderNo}}</text>
+        </view>
+        <view class="tech-tag tech-tag-{{item.status === 'pending' ? 'orange' : item.status === 'progress' ? 'blue' : 'green'}}">{{item.statusText}}</view>
+      </view>
+      <view class="order-middle">
+        <text class="order-device">{{item.deviceName}}</text>
+        <text class="order-desc">{{item.faultDesc}}</text>
+      </view>
+      <view class="order-bottom">
+        <view class="order-meta">
+          <text class="meta-item">{{item.submitter}}</text>
+          <text class="meta-sep">·</text>
+          <text class="meta-item">{{item.time}}</text>
+        </view>
+        <view class="tech-tag tech-tag-{{item.priority === 'high' ? 'red' : item.priority === 'medium' ? 'orange' : 'green'}}">{{item.priorityText}}</view>
+      </view>
+      <view class="order-action" wx:if="{{item.status === 'pending'}}">
+        <view class="accept-btn" catchtap="onAcceptOrder" data-id="{{item.id}}">立即接单</view>
+      </view>
+    </view>
+  </view>
+
+  <view wx:if="{{currentOrders.length === 0}}" class="tech-empty">
+    <view class="tech-empty-icon">📋</view>
+    <view class="tech-empty-text">暂无{{activeTab === 'pending' ? '待处理' : activeTab === 'progress' ? '进行中' : '已完成'}}工单</view>
+  </view>
+</view>
+</scroll-view>
+
+<!-- 工单详情弹窗 -->
+<view class="tech-modal-mask" wx:if="{{showDetail}}" bindtap="onCloseDetail">
+  <view class="tech-modal-content" catchtap="">
+    <view class="tech-modal-header">
+      <text class="tech-modal-title">工单详情</text>
+      <text class="tech-modal-close" bindtap="onCloseDetail">✕</text>
+    </view>
+    <scroll-view class="tech-modal-body" scroll-y wx:if="{{currentOrder}}">
+      <view class="detail-status-bar detail-status-{{currentOrder.status}}">
+        <view class="detail-status-left">
+          <view class="tech-dot tech-dot-{{currentOrder.status === 'pending' ? 'fault' : currentOrder.status === 'progress' ? 'online' : 'online'}}"></view>
+          <text class="detail-status-text">{{currentOrder.statusText}}</text>
+        </view>
+        <view class="tech-tag tech-tag-{{currentOrder.priority === 'high' ? 'red' : currentOrder.priority === 'medium' ? 'orange' : 'green'}}">{{currentOrder.priorityText}}</view>
+      </view>
+
+      <view class="detail-section">
+        <view class="detail-row">
+          <text class="detail-label">工单编号</text>
+          <text class="detail-value detail-sn">{{currentOrder.orderNo}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">设备名称</text>
+          <text class="detail-value">{{currentOrder.deviceName}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">故障描述</text>
+          <text class="detail-value">{{currentOrder.faultDesc}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">提交人</text>
+          <text class="detail-value">{{currentOrder.submitter}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">提交时间</text>
+          <text class="detail-value">{{currentOrder.time}}</text>
+        </view>
+        <view class="detail-row" wx:if="{{currentOrder.acceptor}}">
+          <text class="detail-label">接单人</text>
+          <text class="detail-value">{{currentOrder.acceptor}}</text>
+        </view>
+        <view class="detail-row" wx:if="{{currentOrder.acceptTime}}">
+          <text class="detail-label">接单时间</text>
+          <text class="detail-value">{{currentOrder.acceptTime}}</text>
+        </view>
+      </view>
+
+      <view class="detail-section" wx:if="{{currentOrder.repairRecords && currentOrder.repairRecords.length > 0}}">
+        <view class="detail-section-title">维修记录</view>
+        <view class="repair-timeline">
+          <view class="timeline-item" wx:for="{{currentOrder.repairRecords}}" wx:for-item="record" wx:key="time">
+            <view class="timeline-dot"></view>
+            <view class="timeline-content">
+              <view class="timeline-time">{{record.time}}</view>
+              <view class="timeline-desc">{{record.desc}}</view>
+              <view class="timeline-operator">操作人：{{record.operator}}</view>
+            </view>
+          </view>
+        </view>
+      </view>
+
+      <view class="detail-section" wx:if="{{currentOrder.status === 'progress'}}">
+        <view class="detail-section-title">登记维修</view>
+        <view class="repair-form">
+          <view class="form-item">
+            <text class="form-label">维修内容</text>
+            <textarea class="form-textarea" placeholder="请输入维修内容..." value="{{repairContent}}" bindinput="onRepairInput" />
+          </view>
+          <view class="form-item">
+            <text class="form-label">更换配件</text>
+            <input class="form-input" placeholder="如更换了配件请填写" value="{{repairParts}}" bindinput="onPartsInput" />
+          </view>
+          <view class="form-item">
+            <text class="form-label">上传照片</text>
+            <view class="upload-area">
+              <view class="upload-btn" bindtap="onUploadPhoto">+</view>
+              <view class="upload-preview" wx:for="{{repairPhotos}}" wx:key="*this">
+                <text class="photo-name">照片{{index + 1}}</text>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="tech-modal-footer">
+      <view class="modal-btn btn-cancel" bindtap="onCloseDetail">关闭</view>
+      <view class="modal-btn btn-primary" wx:if="{{currentOrder.status === 'pending'}}" bindtap="onAcceptOrder">接单</view>
+      <view class="modal-btn btn-primary" wx:if="{{currentOrder.status === 'progress'}}" bindtap="onSubmitRepair">提交维修记录</view>
+      <view class="modal-btn btn-warning" wx:if="{{currentOrder.status === 'progress'}}" bindtap="onCloseOrder">关闭工单</view>
+    </view>
+  </view>
+</view>
+
+<!-- 自定义TabBar -->
+<custom-tabbar />

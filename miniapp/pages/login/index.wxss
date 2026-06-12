@@ -1,0 +1,275 @@
+/* pages/login/index.wxss - 登录页（橙色主色调） */
+
+/* ========== 页面主体 ========== */
+.login-page {
+  min-height: 94.5vh;
+  padding: 0 48rpx;
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.bg-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+.bg-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, rgba(26, 61, 127, 0.75) 0%, rgba(46, 91, 153, 0.65) 50%, rgba(26, 61, 127, 0.75) 100%);
+  z-index: 1;
+}
+
+/* ========== 装饰元素 ========== */
+.deco-circle {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.deco-circle-1 {
+  width: 500rpx;
+  height: 500rpx;
+  top: -150rpx;
+  right: -150rpx;
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.12) 0%, transparent 70%);
+}
+
+.deco-circle-2 {
+  width: 400rpx;
+  height: 400rpx;
+  bottom: -100rpx;
+  left: -120rpx;
+  background: radial-gradient(circle, rgba(255, 122, 0, 0.08) 0%, transparent 70%);
+}
+
+/* ========== 品牌区域 ========== */
+.brand-area {
+  text-align: center;
+  padding: 120rpx 0 60rpx;
+  position: relative;
+  z-index: 1;
+}
+
+.brand-icon-wrap {
+  width: 160rpx;
+  height: 160rpx;
+  border-radius: 50%;
+  background: rgba(255, 122, 0, 0.2);
+  border: 3rpx solid rgba(255, 122, 0, 0.4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 24rpx;
+}
+
+.brand-icon-text {
+  font-size: 80rpx;
+  color: #FF7A00;
+  font-weight: 700;
+}
+
+.brand-title {
+  font-size: 56rpx;
+  font-weight: 700;
+  color: #FFFFFF;
+  letter-spacing: 8rpx;
+}
+
+.brand-subtitle {
+  font-size: 28rpx;
+  color: rgba(255, 200, 150, 0.7);
+  margin-top: 16rpx;
+  letter-spacing: 2rpx;
+}
+
+/* ========== 表单卡片 ========== */
+.form-card {
+  width: 85%;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 32rpx;
+  padding: 48rpx 40rpx;
+  border: 1rpx solid rgba(255, 255, 255, 0.15);
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== 输入框 ========== */
+.form-item {
+  margin-bottom: 28rpx;
+  position: relative;
+}
+
+.form-item .input {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 16rpx;
+  height: 96rpx;
+  padding: 0 28rpx;
+  font-size: 30rpx;
+  color: #FFFFFF;
+  border: 2rpx solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.25s;
+  box-sizing: border-box;
+}
+
+.form-item .input:focus {
+  border-color: #FF7A00;
+}
+
+.input-placeholder {
+  color: #E0E0E0;
+  font-size: 28rpx;
+}
+
+/* 密码显示/隐藏 */
+.pwd-toggle {
+  position: absolute;
+  right: 24rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  padding: 8rpx 16rpx;
+}
+
+.pwd-toggle-text {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+/* ========== 角色选择 ========== */
+.role-select {
+  display: flex;
+  gap: 16rpx;
+  margin-bottom: 32rpx;
+}
+
+.role-btn {
+  flex: 1;
+  text-align: center;
+  padding: 22rpx 0;
+  border-radius: 16rpx;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.7);
+  background: rgba(255, 255, 255, 0.15);
+  border: 2rpx solid #FF7A00;
+  transition: all 0.25s;
+  font-weight: 500;
+}
+
+.role-active {
+  background: #FF7A00;
+  color: #FFFFFF;
+  border-color: #FF7A00;
+  font-weight: 600;
+  box-shadow: 0 4rpx 20rpx rgba(255, 122, 0, 0.4);
+}
+
+/* ========== 登录按钮 ========== */
+.login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 104rpx;
+  border-radius: 24rpx;
+  font-size: 36rpx;
+  font-weight: 700;
+  background: #FF7A00;
+  color: #FFFFFF;
+  text-align: center;
+  letter-spacing: 4rpx;
+  box-shadow: 0 8rpx 30rpx rgba(255, 122, 0, 0.4);
+  margin-top: 8rpx;
+  transition: opacity 0.15s;
+}
+
+.login-btn:active {
+  opacity: 0.85;
+}
+
+.login-btn-loading {
+  opacity: 0.7;
+}
+
+/* ========== 切换链接 ========== */
+.switch-link {
+  text-align: center;
+  margin-top: 32rpx;
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.link-text {
+  color: #FF7A00;
+  font-weight: 700;
+  font-size: 28rpx;
+}
+
+/* ========== 测试账号区域 ========== */
+.test-account-section {
+  margin-bottom: 28rpx;
+  border-radius: 16rpx;
+  overflow: hidden;
+  border: 1rpx solid rgba(255, 255, 255, 0.1);
+}
+
+.test-account-header {
+  display: flex;
+  align-items: center;
+  padding: 20rpx 24rpx;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.test-account-icon {
+  font-size: 28rpx;
+  margin-right: 8rpx;
+}
+
+.test-account-label {
+  flex: 1;
+  font-size: 26rpx;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.test-account-toggle {
+  font-size: 20rpx;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.test-account-list {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.test-account-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20rpx 24rpx;
+  border-top: 1rpx solid rgba(255, 255, 255, 0.06);
+}
+
+.test-account-item:active {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.ta-name {
+  font-size: 28rpx;
+  color: rgba(255, 255, 255, 0.9);
+  font-weight: 500;
+}
+
+.ta-pwd {
+  font-size: 24rpx;
+  color: rgba(255, 255, 255, 0.4);
+}

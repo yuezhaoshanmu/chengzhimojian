@@ -1,0 +1,106 @@
+<!-- pages/farmer/orders/index.wxml - 大字版订单管理 -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="orders-page">
+  <custom-navbar title="我的订单" />
+  <!-- 顶部Tab - 大按钮 -->
+  <view class="tab-bar">
+    <view
+      class="tab-item {{currentTab === index ? 'tab-active' : ''}}"
+      wx:for="{{tabs}}"
+      wx:key="*this"
+      data-index="{{index}}"
+      bindtap="switchTab"
+    >
+      <text>{{item}}</text>
+      <view class="tab-line" wx:if="{{currentTab === index}}"></view>
+    </view>
+  </view>
+
+  <!-- 订单列表 - 大卡片 -->
+  <view class="order-list">
+    <view wx:if="{{orders.length === 0}}" class="empty-state">
+      <view class="empty-text">暂无{{tabs[currentTab]}}订单</view>
+    </view>
+    <view
+      class="order-card card"
+      wx:for="{{orders}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onOrderTap"
+    >
+      <view class="order-card-top">
+        <text class="order-buyer">{{item.buyerName}}</text>
+        <view class="order-status tag-{{item.statusType}}">{{item.status}}</view>
+      </view>
+      <view class="order-card-mid">
+        <text class="order-product">{{item.product}}</text>
+        <text class="order-qty">{{item.quantity}}</text>
+      </view>
+      <view class="order-card-bottom">
+        <text class="order-date">{{item.date}}</text>
+        <text class="order-amount">{{item.amount}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 订单详情弹窗 -->
+  <view class="modal-mask" wx:if="{{showDetail}}" bindtap="closeDetail">
+    <view class="modal-content" catchtap="preventBubble">
+      <view class="modal-header">
+        <text class="modal-title">订单详情</text>
+        <text class="modal-close" bindtap="closeDetail">✕</text>
+      </view>
+      <view class="modal-body" wx:if="{{currentOrder}}">
+        <view class="detail-row">
+          <text class="detail-label">订单编号</text>
+          <text class="detail-value">{{currentOrder.id}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">订单状态</text>
+          <view class="order-status tag-{{currentOrder.statusType}}">{{currentOrder.status}}</view>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">采购商</text>
+          <text class="detail-value">{{currentOrder.buyerName}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">商品名称</text>
+          <text class="detail-value">{{currentOrder.product}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">单价</text>
+          <text class="detail-value">{{currentOrder.unitPrice}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">数量</text>
+          <text class="detail-value">{{currentOrder.quantity}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">订单金额</text>
+          <text class="detail-value amount-highlight">{{currentOrder.amount}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">下单时间</text>
+          <text class="detail-value">{{currentOrder.date}}</text>
+        </view>
+        <view class="detail-row">
+          <text class="detail-label">收货地址</text>
+          <text class="detail-value">{{currentOrder.address}}</text>
+        </view>
+      </view>
+      <view class="modal-footer" wx:if="{{currentOrder}}">
+        <block wx:if="{{currentOrder.statusType === 'warning'}}">
+          <view class="btn btn-reject" bindtap="onRejectOrder">拒绝</view>
+          <view class="btn btn-confirm" bindtap="onConfirmOrder">确认接单</view>
+        </block>
+        <block wx:if="{{currentOrder.statusType === 'primary'}}">
+          <view class="btn btn-confirm" bindtap="onShipOrder">确认发货</view>
+        </block>
+        <block wx:if="{{currentOrder.statusType === 'success' || currentOrder.statusType === 'danger'}}">
+          <view class="btn btn-close" bindtap="closeDetail">关闭</view>
+        </block>
+      </view>
+    </view>
+  </view>
+</view>
+</scroll-view>

@@ -1,0 +1,67 @@
+<!-- pages/tech/profile/index.wxml - 运维个人中心（深蓝科技风） -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="tech-page">
+  <!-- <custom-navbar title="个人中心" bgColor="#0B1929" textColor="#ffffff" /> -->
+  <!-- 个人信息头部 -->
+  <view class="profile-header">
+    <view class="avatar-wrap">
+      <view class="avatar">{{userInfo.avatar}}</view>
+    </view>
+    <view class="user-info">
+      <view class="user-name">{{userInfo.name}}</view>
+      <view class="user-id">工号：{{userInfo.employeeId}}</view>
+    </view>
+    <view class="role-tag tech-tag tech-tag-blue">{{userInfo.role}}</view>
+  </view>
+
+  <!-- 本月统计 -->
+  <view class="tech-card stats-card">
+    <view class="stats-title">
+      <view class="stats-title-bar"></view>
+      <text class="stats-title-text">本月统计</text>
+    </view>
+    <view class="stats-grid">
+      <view class="stats-item" bindtap="onGoWorkorders">
+        <view class="stats-num stats-num-warning">{{orderStats.pending}}</view>
+        <view class="stats-label">待处理工单</view>
+      </view>
+      <view class="stats-item" bindtap="onGoWorkorders">
+        <view class="stats-num stats-num-primary">{{orderStats.monthCompleted}}</view>
+        <view class="stats-label">本月巡检</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能菜单 -->
+  <view class="func-list tech-card">
+    <view class="func-item" bindtap="onGoWorkorders">
+      <view class="func-icon icon-blue">📋</view>
+      <text class="func-name">我的工单</text>
+      <view class="func-badge" wx:if="{{orderStats.pending > 0}}">{{orderStats.pending}}</view>
+      <text class="func-arrow">›</text>
+    </view>
+    <view class="func-item" bindtap="onGoRepairRecords">
+      <view class="func-icon icon-green">🔧</view>
+      <text class="func-name">维修记录</text>
+      <text class="func-arrow">›</text>
+    </view>
+    <view class="func-item" bindtap="onGoMessages">
+      <view class="func-icon icon-orange">🔔</view>
+      <text class="func-name">消息提醒</text>
+      <view class="func-badge" wx:if="{{unreadMsg > 0}}">{{unreadMsg}}</view>
+      <text class="func-arrow">›</text>
+    </view>
+    <view class="func-item" bindtap="onGoHelp">
+      <view class="func-icon">❓</view>
+      <text class="func-name">帮助中心</text>
+      <text class="func-arrow">›</text>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="onLogout">退出登录</view>
+</view>
+</scroll-view>
+
+<!-- 自定义TabBar -->
+<custom-tabbar />

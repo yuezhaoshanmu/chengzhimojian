@@ -1,0 +1,35 @@
+/* 订单管理·商家棕主题 */
+.container { padding: 24rpx; min-height: 100vh; background: #F9F5F0; box-sizing: border-box; padding-bottom: 140rpx; }
+.tab-row { display: flex; gap: 8rpx; margin-bottom: 16rpx; background: #fff; border-radius: 14rpx; padding: 8rpx; box-shadow: 0 4rpx 20rpx rgba(145,94,56,0.06); }
+.tab { flex: 1; text-align: center; padding: 14rpx 0; font-size: 26rpx; color: #888; border-radius: 10rpx; }
+.tab-active { background: #915E38; color: #fff; font-weight: 600; }
+
+.summary-row { display: flex; gap: 12rpx; margin-bottom: 16rpx; }
+.summary-item { flex: 1; background: #fff; border-radius: 14rpx; padding: 20rpx 16rpx; text-align: center; box-shadow: 0 4rpx 20rpx rgba(145,94,56,0.06); }
+.s-val { font-size: 36rpx; font-weight: 700; }
+.s-val.orange { color: #FF7E22; }
+.s-val.blue { color: #409EFF; }
+.s-val.green { color: #32A852; }
+.s-lbl { font-size: 22rpx; color: #888; margin-top: 4rpx; }
+
+.order-card { padding: 24rpx; margin-bottom: 16rpx; }
+.oc-top { display: flex; align-items: center; gap: 16rpx; }
+.oc-img { width: 100rpx; height: 100rpx; border-radius: 10rpx; flex-shrink: 0; }
+.oc-info { flex: 1; min-width: 0; }
+.oc-name { font-size: 28rpx; font-weight: 600; color: #333; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.oc-meta { font-size: 24rpx; color: #666; margin-top: 6rpx; }
+.oc-time { font-size: 22rpx; color: #999; margin-top: 4rpx; }
+.oc-status { flex-shrink: 0; }
+
+.oc-actions { margin-top: 16rpx; padding-top: 16rpx; border-top: 1rpx solid #F3E9E0; display: flex; justify-content: flex-end; gap: 12rpx; }
+.oc-btn { padding: 12rpx 28rpx; border-radius: 10rpx; font-size: 26rpx; font-weight: 600; color: #fff; }
+.btn-confirm { background: #E53935; }
+.btn-ship { background: #E67922; }
+
+.tag { display: inline-block; padding: 4rpx 14rpx; border-radius: 6rpx; font-size: 22rpx; font-weight: 500; }
+.tag-green { background: rgba(50,168,82,0.08); color: #32A852; }
+.tag-orange { background: rgba(230,121,34,0.08); color: #E67922; }
+.tag-blue { background: rgba(64,158,255,0.08); color: #409EFF; }
+
+.empty-state { padding: 120rpx 0; text-align: center; }
+.empty-text { font-size: 28rpx; color: #888; }

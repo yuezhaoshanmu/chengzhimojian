@@ -1,0 +1,85 @@
+/* components/product-card/index.wxss - 商务蓝#1A73E8+活力橙#FF6D00 */
+.product-card {
+  display: flex;
+  background: #FFFFFF;
+  border-radius: 12rpx;
+  padding: 20rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  border: 1rpx solid #F0F2F5;
+}
+
+.product-img-wrap {
+  margin-right: 20rpx;
+  flex-shrink: 0;
+}
+
+.product-img {
+  width: 180rpx;
+  height: 180rpx;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+}
+
+.product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+}
+
+.product-name {
+  font-size: 30rpx;
+  font-weight: 700;
+  color: #303133;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.product-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8rpx;
+}
+
+.product-origin {
+  font-size: 24rpx;
+  color: #909399;
+}
+
+.grade-tag {
+  font-size: 22rpx;
+}
+
+.product-bottom {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-top: 12rpx;
+}
+
+.product-price {
+  color: #FF6D00;
+}
+
+.price-symbol {
+  font-size: 24rpx;
+}
+
+.price-num {
+  font-size: 36rpx;
+  font-weight: 700;
+}
+
+.price-unit {
+  font-size: 22rpx;
+  color: #909399;
+}
+
+.product-stock {
+  font-size: 24rpx;
+  color: #909399;
+}

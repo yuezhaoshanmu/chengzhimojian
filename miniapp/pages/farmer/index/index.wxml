@@ -1,0 +1,117 @@
+<!-- pages/farmer/index/index.wxml - 农户首页（卡片布局） -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+  <!-- 模块2：个人&果园信息区（全屏通栏） -->
+  <view class="info-bar">
+    <view class="info-left">
+      <text class="info-name">你好，{{userInfo.real_name || userInfo.username || '农户'}}！</text>
+      <text class="info-orchard">{{orchardSummary.variety}} · {{orchardSummary.area}}亩 · {{orchardSummary.treeCount}}棵</text>
+    </view>
+    <view class="info-advice">
+      <text class="advice-icon">🌾</text>
+      <text class="advice-text">{{farmAdvice}}</text>
+    </view>
+  </view>
+
+  <!-- 模块3：核心数据看板（全屏通栏，无卡片） -->
+  <view class="data-board">
+    <view class="data-grid">
+      <view class="data-item">
+        <text class="data-label">设备在线率</text>
+        <view class="data-value-row">
+          <text class="data-value">{{dashboard.deviceRate}}</text>
+          <text class="data-offline" wx:if="{{dashboard.offlineCount > 0}}">离线{{dashboard.offlineCount}}台</text>
+        </view>
+      </view>
+      <view class="data-item">
+        <text class="data-label">待处理预警</text>
+        <view class="data-value-row">
+          <text class="data-value {{dashboard.unhandledAlerts > 0 ? 'value-danger' : ''}}">{{dashboard.unhandledAlerts}}</text>
+          <text class="data-unit">条</text>
+        </view>
+      </view>
+      <view class="data-item">
+        <text class="data-label">本周产量预测</text>
+        <view class="data-value-row">
+          <text class="data-value">{{dashboard.weeklyYield}}</text>
+          <text class="data-unit">斤</text>
+        </view>
+      </view>
+      <view class="data-item">
+        <text class="data-label">最近检测</text>
+        <view class="data-value-row">
+          <text class="data-value data-value-sm">{{dashboard.lastDetectTime}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模块4：快捷操作按钮区 -->
+  <view class="quick-actions">
+    <view class="action-btn" hover-class="action-btn-hover" bindtap="onQuickDetect">
+      <image class="action-icon" src="{{quickIconCamera}}" mode="aspectFit" />
+      <text class="action-text">快速检测</text>
+    </view>
+    <view class="action-btn" hover-class="action-btn-hover" bindtap="onQuickWarning">
+      <image class="action-icon" src="{{quickIconBell}}" mode="aspectFit" />
+      <text class="action-text">预警通知</text>
+    </view>
+    <view class="action-btn" hover-class="action-btn-hover" bindtap="onQuickMonitor">
+      <image class="action-icon" src="{{quickIconMonitor}}" mode="aspectFit" />
+      <text class="action-text">实时监控</text>
+    </view>
+  </view>
+
+  <!-- 模块5：功能服务区 -->
+  <view class="service-section">
+    <text class="section-title">功能服务</text>
+    <view class="service-grid">
+      <view
+        class="service-item"
+        wx:for="{{features}}"
+        wx:key="name"
+        data-url="{{item.url}}"
+        bindtap="onFeatureTap"
+        hover-class="service-hover"
+      >
+        <image class="service-icon" src="{{item.iconSrc}}" mode="aspectFit" />
+        <text class="service-name">{{item.name}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 模块6：最近检测记录区 -->
+  <view class="recent-section">
+    <view class="recent-header">
+      <text class="section-title">最近检测</text>
+      <text class="recent-link" bindtap="onViewAllDetections">查看全部 ></text>
+    </view>
+    <view wx:if="{{recentDetections.length === 0}}" class="recent-empty">
+      <text class="recent-empty-text">还没有检测记录，点击上方「快速检测」开始为果园检测吧</text>
+      <view class="recent-empty-btn" hover-class="action-btn-hover" bindtap="onQuickDetect">
+        <text class="recent-empty-btn-text">去检测</text>
+      </view>
+    </view>
+    <view
+      class="recent-item"
+      wx:for="{{recentDetections}}"
+      wx:key="id"
+      data-id="{{item.id}}"
+      bindtap="onDetectionTap"
+    >
+      <view class="recent-item-content">
+        <view class="recent-item-top">
+          <text class="recent-item-name">{{item.detectType}}</text>
+          <view class="risk-tag risk-{{item.riskLevel}}">{{item.riskLabel}}</view>
+        </view>
+        <text class="recent-item-desc">{{item.summary}}</text>
+        <text class="recent-item-time">{{item.timeStr}}</text>
+      </view>
+      <text class="recent-item-arrow">></text>
+    </view>
+  </view>
+</view>
+</scroll-view>
+
+<!-- 自定义TabBar -->
+<custom-tabbar />

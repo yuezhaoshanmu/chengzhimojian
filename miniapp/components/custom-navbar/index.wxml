@@ -1,0 +1,18 @@
+<!-- 自定义导航栏组件 -->
+<view class="custom-navbar" style="background-color: {{bgColor}}; border-bottom-color: {{textColor === '#ffffff' ? 'rgba(255,255,255,0.1)' : '#e5e5e5'}};">
+  <!-- 状态栏占位 -->
+  <view style="height: {{statusBarHeight}}px;"></view>
+  <!-- 导航栏内容 -->
+  <view class="navbar-content" style="height: {{navBarHeight}}px;">
+    <!-- 返回按钮 -->
+    <view class="navbar-back" wx:if="{{showBack}}" bindtap="back">
+      <text class="back-icon" style="color: {{textColor}};">‹</text>
+    </view>
+    <!-- 标题 -->
+    <view class="navbar-title">
+      <text class="title-text" style="color: {{textColor}};">{{title}}</text>
+    </view>
+    <!-- 右侧占位，保持标题居中 -->
+    <view class="navbar-right" wx:if="{{showBack}}"></view>
+  </view>
+</view>

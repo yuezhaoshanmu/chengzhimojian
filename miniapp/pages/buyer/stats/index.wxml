@@ -1,0 +1,106 @@
+<!-- pages/buyer/stats/index.wxml — 数据看板 -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+  <custom-navbar title="数据统计" />
+  <!-- 时间筛选 -->
+  <view class="time-filter">
+    <view class="tf-item {{timeRange === 'week' ? 'tf-active' : ''}}" bindtap="onTimeRange" data-range="week">本周</view>
+    <view class="tf-item {{timeRange === 'month' ? 'tf-active' : ''}}" bindtap="onTimeRange" data-range="month">本月</view>
+    <view class="tf-item {{timeRange === 'year' ? 'tf-active' : ''}}" bindtap="onTimeRange" data-range="year">本年</view>
+  </view>
+
+  <!-- 顶部数据卡片行 -->
+  <view class="data-cards">
+    <view class="data-card">
+      <view class="dc-label">采购总额</view>
+      <view class="dc-value">¥{{purchaseStats.totalAmount}}</view>
+      <view class="dc-trend dc-trend-up">↑ 12.5%</view>
+    </view>
+    <view class="data-card">
+      <view class="dc-label">订单数</view>
+      <view class="dc-value">{{purchaseStats.orderCount}}</view>
+      <view class="dc-trend dc-trend-up">↑ 8.3%</view>
+    </view>
+    <view class="data-card">
+      <view class="dc-label">平均单价</view>
+      <view class="dc-value">¥{{purchaseStats.avgPrice}}</view>
+      <view class="dc-trend dc-trend-down">↓ 2.1%</view>
+    </view>
+  </view>
+
+  <!-- 采购趋势折线图 -->
+  <view class="card">
+    <view class="card-header">
+      <view class="card-title">采购趋势</view>
+      <view class="card-subtitle">近7日</view>
+    </view>
+    <view class="chart-wrap">
+      <canvas canvas-id="trendChart" class="trend-canvas"></canvas>
+    </view>
+  </view>
+
+  <!-- 热销品类排行 -->
+  <view class="card">
+    <view class="card-header">
+      <view class="card-title">热销品类排行</view>
+    </view>
+    <view class="rank-list">
+      <view class="rank-item" wx:for="{{hotCategories}}" wx:key="name">
+        <view class="rank-index rank-index-{{index < 3 ? 'top' : 'normal'}}">{{index + 1}}</view>
+        <view class="rank-info">
+          <view class="rank-name">{{item.name}}</view>
+          <view class="rank-bar-wrap">
+            <view class="rank-bar" style="width: {{item.percent}}%"></view>
+          </view>
+        </view>
+        <view class="rank-val">{{item.sales}}斤</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格走势预测 -->
+  <view class="card">
+    <view class="card-header">
+      <view class="card-title">价格走势预测</view>
+      <view class="card-subtitle">近30日</view>
+    </view>
+    <view class="price-forecast">
+      <view class="pf-item" wx:for="{{priceForecast}}" wx:key="label">
+        <view class="pf-label">{{item.label}}</view>
+        <view class="pf-bar-wrap">
+          <view class="pf-bar" style="width: {{item.percent}}%; background: {{item.color}}"></view>
+        </view>
+        <view class="pf-value" style="color: {{item.color}}">¥{{item.price}}</view>
+      </view>
+    </view>
+    <view class="pf-insight">
+      <view class="pf-insight-icon">💡</view>
+      <view class="pf-insight-text">{{priceInsight}}</view>
+    </view>
+  </view>
+
+  <!-- 交易流水 -->
+  <view class="card">
+    <view class="card-header">
+      <view class="card-title">交易流水</view>
+    </view>
+    <view class="flow-list">
+      <view class="flow-item" wx:for="{{transactions}}" wx:key="id">
+        <view class="flow-left">
+          <view class="flow-type {{item.type === 'purchase' ? 'flow-purchase' : 'flow-sale'}}">
+            {{item.type === 'purchase' ? '采购' : '销售'}}
+          </view>
+          <view class="flow-info">
+            <view class="flow-desc">{{item.desc}}</view>
+            <view class="flow-time">{{item.time}}</view>
+          </view>
+        </view>
+        <view class="flow-amount {{item.type === 'purchase' ? 'flow-amount-out' : 'flow-amount-in'}}">
+          {{item.type === 'purchase' ? '-' : '+'}}¥{{item.amount}}
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+</scroll-view>
+<custom-tabbar />

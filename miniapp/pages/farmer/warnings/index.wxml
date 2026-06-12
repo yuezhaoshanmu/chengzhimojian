@@ -1,0 +1,82 @@
+<!-- pages/farmer/warnings/index.wxml - 大字版AI预警 -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+  <custom-navbar title="AI预警" />
+  <!-- 顶部筛选 - 大按钮 -->
+  <view class="filter-bar">
+    <view
+      class="filter-btn {{currentFilter === 'all' ? 'filter-active' : ''}}"
+      data-type="all"
+      bindtap="onFilterChange"
+    >
+      全部
+      <view class="filter-badge" wx:if="{{badgeAll > 0}}">{{badgeAll}}</view>
+    </view>
+    <view
+      class="filter-btn filter-alert {{currentFilter === 'alert' ? 'filter-active' : ''}}"
+      data-type="alert"
+      bindtap="onFilterChange"
+    >
+      告警
+      <view class="filter-badge badge-danger" wx:if="{{badgeAlert > 0}}">{{badgeAlert}}</view>
+    </view>
+    <view
+      class="filter-btn filter-annotation {{currentFilter === 'annotation' ? 'filter-active' : ''}}"
+      data-type="annotation"
+      bindtap="onFilterChange"
+    >
+      批注
+      <view class="filter-badge badge-warning" wx:if="{{badgeAnnotation > 0}}">{{badgeAnnotation}}</view>
+    </view>
+  </view>
+
+  <!-- 消息列表 - 大字卡片 -->
+  <view wx:if="{{filteredList.length === 0}}" class="empty-state" style="padding-top: 200rpx;">
+    <view class="empty-icon-text">📭</view>
+    <view class="empty-text">暂无消息</view>
+  </view>
+
+  <view
+    class="card alert-card {{item.type === 'alert' ? (item.severity === 'high' ? 'card-danger' : item.severity === 'medium' ? 'card-warning' : 'card-success') : 'card-annotation'}}"
+    wx:for="{{filteredList}}"
+    wx:key="id"
+    data-id="{{item.id}}"
+    bindtap="onMessageTap"
+  >
+    <!-- 消息头部 -->
+    <view class="alert-header">
+      <view class="alert-type-icon">
+        {{item.type === 'alert' ? '⚠️' : '📝'}}
+      </view>
+      <view class="alert-title-wrap">
+        <view class="alert-title">{{item.title}}</view>
+      </view>
+      <view class="alert-time">{{item.time}}</view>
+    </view>
+
+    <!-- 消息内容 - 大字 -->
+    <view class="alert-body">
+      <view class="alert-desc">{{item.description}}</view>
+      <!-- 告警类型附加信息 -->
+      <view class="alert-detail" wx:if="{{item.type === 'alert'}}">
+        <view class="alert-tags">
+          <view class="alert-tag {{item.severity === 'high' ? 'tag-danger-big' : item.severity === 'medium' ? 'tag-warning-big' : 'tag-success-big'}}">
+            {{item.severity === 'high' ? '紧急' : item.severity === 'medium' ? '注意' : '正常'}}
+          </view>
+        </view>
+        <view class="alert-location" wx:if="{{item.location}}">
+          📍 {{item.location}}
+        </view>
+      </view>
+      <!-- 批注类型附加信息 -->
+      <view class="annotation-detail" wx:if="{{item.type === 'annotation'}}">
+        <view class="annotation-source">复检人：{{item.reviewer}}</view>
+        <view class="annotation-action">查看详情 ›</view>
+      </view>
+    </view>
+
+    <!-- 未读标记 -->
+    <view class="unread-dot" wx:if="{{!item.read}}"></view>
+  </view>
+</view>
+</scroll-view>

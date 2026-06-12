@@ -1,0 +1,131 @@
+<!-- pages/farmer/growth/index.wxml - 大字版产量预测 -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="container">
+  <custom-navbar title="产量预测" />
+  <!-- 果园选择 -->
+  <view class="card orchard-selector">
+    <picker mode="selector" range="{{orchardList}}" range-key="name" value="{{orchardIndex}}" bindchange="onOrchardChange">
+      <view class="selector-content">
+        <view class="selector-icon">🏡</view>
+        <view class="selector-text">{{orchardList[orchardIndex].name}}</view>
+        <view class="selector-arrow">▼</view>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 核心数据卡片 - 大数字 -->
+  <view class="core-stats">
+    <view class="core-stat-card stat-yield">
+      <view class="stat-icon">🌾</view>
+      <view class="stat-content">
+        <view class="stat-label">预估亩产</view>
+        <view class="stat-value">{{prediction.yieldPerMu}}<text class="stat-unit">斤</text></view>
+      </view>
+    </view>
+    <view class="core-stat-card stat-quality">
+      <view class="stat-icon">⭐</view>
+      <view class="stat-content">
+        <view class="stat-label">优果占比</view>
+        <view class="stat-value">{{prediction.qualityRate}}<text class="stat-unit">%</text></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 大字结论 -->
+  <view class="conclusion-card card {{prediction.yieldTrend > 0 ? 'conclusion-good' : prediction.yieldTrend < 0 ? 'conclusion-bad' : 'conclusion-normal'}}">
+    <view class="conclusion-icon">{{prediction.yieldTrend > 0 ? '🎉' : prediction.yieldTrend < 0 ? '⚠️' : '➡️'}}</view>
+    <view class="conclusion-text">{{prediction.yieldTrend > 0 ? '预计丰收' : prediction.yieldTrend < 0 ? '注意减产' : '产量平稳'}}</view>
+    <view class="conclusion-trend">
+      {{prediction.yieldTrend > 0 ? '↑' : prediction.yieldTrend < 0 ? '↓' : '→'}}
+      {{Math.abs(prediction.yieldTrend)}}%
+    </view>
+  </view>
+
+  <!-- 简单进度条 -->
+  <view class="card">
+    <view class="card-title">产量进度</view>
+    <view class="progress-item">
+      <view class="progress-label">
+        <text>亩产完成度</text>
+        <text class="progress-num">{{prediction.qualityRate}}%</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill" style="width: {{prediction.qualityRate}}%;"></view>
+      </view>
+    </view>
+    <view class="progress-item">
+      <view class="progress-label">
+        <text>成熟进度</text>
+        <text class="progress-num">{{prediction.matureDays}}天</text>
+      </view>
+      <view class="progress-bar">
+        <view class="progress-fill progress-fill-orange" style="width: {{prediction.matureDays > 0 ? Math.min(100, (180 - prediction.matureDays) / 180 * 100) : 0}}%;"></view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 长势趋势图 -->
+  <view class="card chart-card">
+    <view class="card-title">长势趋势</view>
+    <view class="chart-tabs">
+      <view
+        class="chart-tab {{chartType === 'yield' ? 'tab-active' : ''}}"
+        data-type="yield"
+        bindtap="onChartTypeChange"
+      >产量</view>
+      <view
+        class="chart-tab {{chartType === 'quality' ? 'tab-active' : ''}}"
+        data-type="quality"
+        bindtap="onChartTypeChange"
+      >品质</view>
+      <view
+        class="chart-tab {{chartType === 'growth' ? 'tab-active' : ''}}"
+        data-type="growth"
+        bindtap="onChartTypeChange"
+      >长势</view>
+    </view>
+    <view class="chart-container">
+      <canvas canvas-id="trendChart" id="trendChart" class="trend-canvas" type="2d"></canvas>
+    </view>
+    <view class="chart-legend">
+      <view class="legend-item">
+        <view class="legend-dot" style="background: #4CAF50;"></view>
+        <text>实际数据</text>
+      </view>
+      <view class="legend-item">
+        <view class="legend-dot" style="background: #FF9800;"></view>
+        <text>预测趋势</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 历史预测记录 -->
+  <view class="card">
+    <view class="card-title">历史预测记录</view>
+    <view wx:if="{{historyList.length === 0}}" class="empty-state">
+      <view class="empty-text">暂无预测记录</view>
+    </view>
+    <view
+      class="history-item"
+      wx:for="{{historyList}}"
+      wx:key="id"
+    >
+      <view class="history-date">{{item.date}}</view>
+      <view class="history-data">
+        <view class="history-data-item">
+          <text class="data-label">亩产</text>
+          <text class="data-value">{{item.yieldPerMu}}斤</text>
+        </view>
+        <view class="history-data-item">
+          <text class="data-label">优果率</text>
+          <text class="data-value">{{item.qualityRate}}%</text>
+        </view>
+        <view class="history-data-item">
+          <text class="data-label">成熟期</text>
+          <text class="data-value">{{item.matureDays}}天</text>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>
+</scroll-view>

@@ -1,0 +1,79 @@
+<!-- 商家首页·棕主题 -->
+<view class="container">
+  <custom-navbar title="商家首页" />
+  <view class="data-dashboard">
+    <view class="data-item"><view class="data-val">{{data.stockQty||0}}</view><view class="data-lbl">库存(斤)</view></view>
+    <view class="data-item"><view class="data-val">{{data.pendingOrders||0}}</view><view class="data-lbl">待补货订单</view></view>
+    <view class="data-item"><view class="data-val">{{data.distOrders||0}}</view><view class="data-lbl">分销订单</view></view>
+    <view class="data-item"><view class="data-val">¥{{data.revenue||0}}</view><view class="data-lbl">本月营收</view></view>
+  </view>
+
+  <!-- 采购趋势图表 -->
+  <view class="card" wx:if="{{trendData.length > 0}}">
+    <view class="card-title">采购趋势（近6月）</view>
+    <view class="chart-container">
+      <view class="chart-row">
+        <view class="chart-col" wx:for="{{trendData}}" wx:key="month">
+          <view class="chart-bar" style="height: {{item.barHeight}}rpx;">
+            <view class="bar-val" wx:if="{{item.total_qty > 0}}">{{item.qtyLabel}}</view>
+          </view>
+          <view class="chart-label">{{item.monthLabel}}月</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 价格走势 -->
+  <view class="card" wx:if="{{priceRows.length > 0}}">
+    <view class="card-title">价格走势（近6月）</view>
+    <view class="price-legend">
+      <view class="legend-item"><view class="legend-dot" style="background:#E67922;"></view>特级</view>
+      <view class="legend-item"><view class="legend-dot" style="background:#40A9FF;"></view>一级</view>
+      <view class="legend-item"><view class="legend-dot" style="background:#FAAD14;"></view>二级</view>
+    </view>
+    <view class="price-trend-list">
+      <view class="price-row" wx:for="{{priceRows}}" wx:key="month">
+        <view class="price-month">{{item.monthLabel}}月</view>
+        <view class="price-vals">
+          <view class="price-val" style="color:#E67922;">¥{{item.premium}}</view>
+          <view class="price-val" style="color:#40A9FF;">¥{{item.first}}</view>
+          <view class="price-val" style="color:#FAAD14;">¥{{item.second}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="func-card">
+    <view class="func-title">快捷功能</view>
+    <view class="func-grid">
+      <view class="func-item" wx:for="{{features}}" wx:key="name" data-url="{{item.url}}" bindtap="onFeatureTap">
+        <view class="func-icon">{{item.icon}}</view>
+        <view class="func-name">{{item.name}}</view>
+      </view>
+    </view>
+  </view>
+  <view class="card">
+    <view class="card-title">热销货源推荐</view>
+    <view class="hot-item" wx:for="{{hotSources}}" wx:key="id">
+      <image class="hot-img" src="{{item.image}}" mode="aspectFill" wx:if="{{item.image}}" binderror="onImgError" data-idx="{{index}}" />
+      <view class="hot-img img-placeholder" wx:else><text>橙</text></view>
+      <view class="hot-info">
+        <view class="hot-name">{{item.name}}</view>
+        <view class="hot-meta">库存{{item.stock}}斤 · ¥{{item.price}}/斤</view>
+      </view>
+      <view class="hot-tag {{item.urgent?'tag-orange':'tag-green'}}">{{item.urgent?'需补货':'充足'}}</view>
+    </view>
+  </view>
+  <view class="card">
+    <view class="card-title">待补货提醒</view>
+    <view wx:if="{{restockList.length > 0}}">
+      <view class="restock-item" wx:for="{{restockList}}" wx:key="id">
+        <view class="restock-name">{{item.name}}</view>
+        <view class="restock-qty">库存仅剩{{item.stock}}斤</view>
+        <view class="restock-btn" catchtap="onRestock" data-id="{{item.id}}">立即补货</view>
+      </view>
+    </view>
+    <view wx:else class="empty-state"><view class="empty-text">暂无缺货商品</view></view>
+  </view>
+</view>
+<custom-tabbar />

@@ -1,0 +1,95 @@
+<!-- pages/farmer/profile/index.wxml - 大字版个人中心 -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="profile-page">
+  <!-- 用户信息卡片 -->
+  <view class="user-card">
+    <view class="avatar-wrap">
+      <view class="avatar img-placeholder">👤</view>
+    </view>
+    <view class="user-info">
+      <view class="user-name">{{userInfo.real_name || userInfo.username || '未登录'}}</view>
+      <view class="user-role-tag">农户</view>
+    </view>
+  </view>
+
+  <!-- 收益总览大数字卡片 -->
+  <view class="income-card card">
+    <view class="income-title">收益总览</view>
+    <view class="income-stats">
+      <view class="income-item" wx:for="{{stats}}" wx:key="label">
+        <view class="income-value">{{item.value}}</view>
+        <view class="income-label">{{item.label}}</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能列表 - 大行高 -->
+  <view class="menu-section">
+    <view class="menu-group">
+      <view
+        class="menu-item"
+        wx:for="{{bizMenu}}"
+        wx:key="name"
+        data-url="{{item.url}}"
+        bindtap="onMenuTap"
+      >
+        <view class="menu-left">
+          <text class="menu-icon">{{item.icon}}</text>
+          <text class="menu-name">{{item.name}}</text>
+        </view>
+        <view class="menu-right">
+          <view class="menu-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-group">
+      <view
+        class="menu-item"
+        wx:for="{{serviceMenu}}"
+        wx:key="name"
+        data-url="{{item.url}}"
+        bindtap="onMenuTap"
+      >
+        <view class="menu-left">
+          <text class="menu-icon">{{item.icon}}</text>
+          <text class="menu-name">{{item.name}}</text>
+        </view>
+        <view class="menu-right">
+          <view class="menu-badge" wx:if="{{item.badge}}">{{item.badge}}</view>
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="menu-section">
+    <view class="menu-group">
+      <view
+        class="menu-item"
+        wx:for="{{sysMenu}}"
+        wx:key="name"
+        data-url="{{item.url}}"
+        bindtap="onMenuTap"
+      >
+        <view class="menu-left">
+          <text class="menu-icon">{{item.icon}}</text>
+          <text class="menu-name">{{item.name}}</text>
+        </view>
+        <view class="menu-right">
+          <text class="menu-arrow">›</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 退出登录 -->
+  <view class="logout-btn" bindtap="onLogout">退出登录</view>
+</view>
+</scroll-view>
+
+<!-- 自定义TabBar -->
+<custom-tabbar />

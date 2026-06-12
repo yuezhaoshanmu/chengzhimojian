@@ -1,0 +1,37 @@
+<!-- 个人中心·商家端 -->
+<view class="profile-page">
+  <custom-navbar title="数据统计" />
+  <view class="user-card">
+    <view class="avatar">👤</view>
+    <view class="user-info">
+      <view class="user-name">{{userInfo.real_name || userInfo.username || '未登录'}}</view>
+      <view class="user-role">生鲜批发商/商家</view>
+    </view>
+  </view>
+  <!-- 进销存业务 -->
+  <view class="menu-section"><view class="menu-group">
+    <view class="mg-title">进销存业务</view>
+    <view class="menu-item" wx:for="{{bizMenu}}" wx:key="name" data-url="{{item.url}}" bindtap="onMenuTap">
+      <view class="mi-left"><text class="mi-icon">{{item.icon}}</text><text class="mi-name">{{item.name}}</text></view>
+      <text class="mi-arrow">›</text>
+    </view>
+  </view></view>
+  <!-- 辅助工具 -->
+  <view class="menu-section"><view class="menu-group">
+    <view class="mg-title">辅助工具</view>
+    <view class="menu-item" wx:for="{{toolMenu}}" wx:key="name" data-url="{{item.url}}" bindtap="onMenuTap">
+      <view class="mi-left"><text class="mi-icon">{{item.icon}}</text><text class="mi-name">{{item.name}}</text></view>
+      <text class="mi-arrow">›</text>
+    </view>
+  </view></view>
+  <!-- 设置 -->
+  <view class="menu-section"><view class="menu-group">
+    <view class="mg-title">设置</view>
+    <view class="menu-item" wx:for="{{sysMenu}}" wx:key="name" data-url="{{item.url}}" bindtap="onMenuTap">
+      <view class="mi-left"><text class="mi-icon">{{item.icon}}</text><text class="mi-name">{{item.name}}</text></view>
+      <text class="mi-arrow">›</text>
+    </view>
+  </view></view>
+  <view class="logout-btn" bindtap="onLogout">退出登录</view>
+</view>
+<custom-tabbar />

@@ -1,0 +1,7 @@
+{
+    "navigationBarTitleText": "店铺首页",
+    "usingComponents": {
+        "custom-tabbar": "/components/custom-tabbar/index",
+        "custom-navbar": "/components/custom-navbar/index"
+    }
+}

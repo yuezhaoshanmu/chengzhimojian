@@ -1,0 +1,83 @@
+<!-- pages/farmer/detect/index.wxml - 快速检测页 -->
+<scroll-view scroll-y="{{true}}" show-scrollbar="{{false}}" style="height: 100vh;" enhanced="{{true}}">
+<view class="detect-page">
+  <!-- 果园选择器 -->
+  <view class="orchard-selector" wx:if="{{orchards.length > 0}}">
+    <text class="selector-label">当前果园：</text>
+    <picker class="selector-picker" range="{{orchards}}" range-key="name" value="{{orchardIndex}}" bindchange="onOrchardChange">
+      <view class="selector-value">
+        <text>{{orchards[orchardIndex].name}}</text>
+        <text class="selector-arrow">▾</text>
+      </view>
+    </picker>
+  </view>
+  <view class="orchard-selector orchard-empty" wx:else bindtap="onGoAddOrchard">
+    <text class="selector-label">未关联果园，点击添加</text>
+    <text class="selector-arrow">›</text>
+  </view>
+
+  <!-- 场景引导区 -->
+  <view class="guide-area">
+    <view class="guide-icon-wrap">
+      <image class="guide-icon" src="{{guideIconSrc}}" mode="aspectFit" />
+    </view>
+    <text class="guide-title">拍一张脐橙照片，AI帮你看病/检测品质</text>
+    <text class="guide-subtitle">支持叶片、果实、整树照片检测，一键识别病虫害/品质等级</text>
+  </view>
+
+  <!-- 主操作按钮区 -->
+  <view class="action-area">
+    <view class="primary-btn" hover-class="btn-hover" bindtap="onTakePhoto">
+      <image class="btn-icon" src="{{iconCameraWhite}}" mode="aspectFit" />
+      <text class="primary-btn-text">拍摄照片</text>
+    </view>
+    <view class="secondary-btn" hover-class="btn-hover" bindtap="onChooseFromAlbum">
+      <image class="btn-icon" src="{{iconAlbumOrange}}" mode="aspectFit" />
+      <text class="secondary-btn-text">从相册选择</text>
+    </view>
+  </view>
+
+  <view class="divider"></view>
+
+  <!-- 检测类型选择区 -->
+  <view class="type-area">
+    <view class="type-btns">
+      <view
+        class="type-btn {{detectType === 'pest' ? 'type-active' : ''}}"
+        data-type="pest"
+        bindtap="onSwitchType"
+        hover-class="btn-hover"
+      >
+        <image class="type-icon" src="{{detectType === 'pest' ? iconPestWhite : iconPestOrange}}" mode="aspectFit" />
+        <text>病虫害检测</text>
+      </view>
+      <view
+        class="type-btn {{detectType === 'quality' ? 'type-active' : ''}}"
+        data-type="quality"
+        bindtap="onSwitchType"
+        hover-class="btn-hover"
+      >
+        <image class="type-icon" src="{{detectType === 'quality' ? iconQualityWhite : iconQualityOrange}}" mode="aspectFit" />
+        <text>品质检测</text>
+      </view>
+    </view>
+    <text class="type-hint">点击切换检测类型</text>
+  </view>
+
+  <!-- 拍摄小贴士 -->
+  <view class="tips-area">
+    <text class="tips-text">💡 拍摄小贴士：尽量在自然光下拍摄，聚焦叶片/果实，避免逆光、模糊</text>
+  </view>
+
+  <!-- 上传中遮罩 -->
+  <view class="uploading-mask" wx:if="{{uploading}}">
+    <view class="uploading-content">
+      <view class="uploading-spinner"></view>
+      <view class="uploading-text">AI分析中，请稍候...</view>
+    </view>
+  </view>
+</view>
+</scroll-view>
+
+<!-- 自定义TabBar -->
+<custom-tabbar />
